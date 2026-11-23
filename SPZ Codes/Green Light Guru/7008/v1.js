@@ -543,28 +543,39 @@
         if (section.dataset.spzModalReady === "1") return;
         section.dataset.spzModalReady = "1";
 
-        let formHome = null;
         let formDummy = null;
+        let closeHome = null;
         let modalScrollY = 0;
+
+        /* HubSpot binds submit on the live form node. Moving that node, or inserting
+           a second copy that still looks like a HubSpot form, drops the handler for good. */
+        function stripNodeIdentity(node) {
+            if (!node.attributes) return;
+            Array.prototype.slice.call(node.attributes).forEach(function (attr) {
+                const n = attr.name;
+                if (
+                    n === "id" || n === "name" || n === "for" || n === "action" || n === "onsubmit" ||
+                    n.indexOf("data-hs") === 0 || n.indexOf("data-form") === 0 ||
+                    n.indexOf("data-portal") === 0 || n.indexOf("data-instance") === 0 ||
+                    n.indexOf("data-react") === 0
+                ) node.removeAttribute(n);
+            });
+        }
 
         function placeDummyForm(formWrap) {
             const dummy = formWrap.cloneNode(true);
             dummy.classList.add("spz-7008-form-dummy");
             dummy.setAttribute("aria-hidden", "true");
             dummy.setAttribute("inert", "");
-            dummy.querySelectorAll("script").forEach(function (node) { node.remove(); });
-            dummy.querySelectorAll("[id]").forEach(function (node) { node.removeAttribute("id"); });
-
-            const sourceFields = formWrap.querySelectorAll("input, textarea, select");
-            const dummyFields = dummy.querySelectorAll("input, textarea, select");
-            sourceFields.forEach(function (field, index) {
-                const dummyField = dummyFields[index];
-                if (!dummyField) return;
-                if (dummyField.tagName === "SELECT") dummyField.selectedIndex = field.selectedIndex;
-                else if (field.type === "checkbox" || field.type === "radio") dummyField.checked = field.checked;
-                else dummyField.value = field.value;
-                dummyField.removeAttribute("name");
+            dummy.querySelectorAll("script, iframe").forEach(function (node) { node.remove(); });
+            dummy.querySelectorAll("form").forEach(function (form) {
+                const shell = document.createElement("div");
+                shell.className = form.className;
+                while (form.firstChild) shell.appendChild(form.firstChild);
+                form.replaceWith(shell);
             });
+            stripNodeIdentity(dummy);
+            dummy.querySelectorAll("*").forEach(stripNodeIdentity);
 
             formWrap.parentNode.insertBefore(dummy, formWrap);
             formDummy = dummy;
@@ -599,7 +610,10 @@
 
         function preventBackgroundTouch(event) {
             const modal = section.querySelector(".spz_modal.show");
-            if (!modal || modal.contains(event.target)) return;
+            const formWrap = section.querySelector(".spz-7008-form-wrap.spz-7008-form-in-modal");
+            if (!modal) return;
+            if (modal.contains(event.target)) return;
+            if (formWrap && formWrap.contains(event.target)) return;
             event.preventDefault();
         }
 
@@ -611,13 +625,18 @@
                 }, 50);
             }
             const modal = section.querySelector(".spz_modal");
-            const wrapper = section.querySelector(".spz_modal_content");
-            const formWrap = section.querySelector(".spz-7008-form-wrap");
-            if (!modal || !wrapper || !formWrap || modal.classList.contains("show")) return;
+            const formWrap = section.querySelector(".spz-7008-form-wrap:not(.spz-7008-form-dummy)");
+            const closeBtn = section.querySelector(".close_modal");
+            if (!modal || !formWrap || modal.classList.contains("show")) return;
 
-            formHome = formWrap.parentNode;
             placeDummyForm(formWrap);
-            wrapper.appendChild(formWrap);
+            const card = formWrap.querySelector(".form-wrapper") || formWrap;
+            if (closeBtn) {
+                closeHome = closeBtn.parentNode;
+                card.appendChild(closeBtn);
+            }
+            formWrap.classList.add("spz-7008-form-in-modal");
+            section.classList.add("spz-modal-open");
             lockBackgroundScroll();
             modal.classList.add("show");
             document.addEventListener("touchmove", preventBackgroundTouch, { passive: false });
@@ -625,14 +644,18 @@
 
         function closeDemoModal() {
             const modal = section.querySelector(".spz_modal");
-            const formWrap = modal && modal.querySelector(".spz-7008-form-wrap");
+            const formWrap = section.querySelector(".spz-7008-form-wrap.spz-7008-form-in-modal");
+            const closeBtn = section.querySelector(".close_modal");
             if (!modal || !modal.classList.contains("show")) return;
 
             modal.classList.remove("show");
             document.removeEventListener("touchmove", preventBackgroundTouch);
-            unlockBackgroundScroll();
+            if (closeBtn && closeHome) closeHome.appendChild(closeBtn);
+            closeHome = null;
             removeDummyForm();
-            if (formHome && formWrap) formHome.appendChild(formWrap);
+            if (formWrap) formWrap.classList.remove("spz-7008-form-in-modal");
+            section.classList.remove("spz-modal-open");
+            unlockBackgroundScroll();
         }
 
         section.addEventListener("click", function (event) {

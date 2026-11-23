@@ -50,7 +50,7 @@ $mobile: 767.98px;
 }
 
 @charset "UTF-8";
-/* #3009 | Greenlight Guru | Contact | UI Behind the Form (VARIANT) */
+/* #3009 | Greenlight Guru | Contact | Multi-step Form (VARIANT) */
 
 /* ===== Scope / reset / tokens ===== */
 html:has(body.spz_3009_v) {
@@ -124,10 +124,7 @@ body.spz_3009_v {
   max-width: 100%;
 }
 
-/* ===== Hero (background + logo + form card) =====
-   The art is a CSS background at its natural size, pinned to the top.
-   It does not scale when the form grows. ::before only keeps the closed
-   hero tall enough to show the full curve. */
+/* ===== Hero (background + logo + form card) ===== */
 .spz_3009_v .spz-form-hero {
   position: relative;
   display: grid;
@@ -166,13 +163,14 @@ body.spz_3009_v {
   padding-bottom: 108px;
 }
 
-/* Heading under the logo. Matches the control hero-title / hero-description:
-   h1 is 60px / 800 / #fff with a 25px gap before the paragraph, and the
-   accent line is its own centered line. */
 .spz_3009_v .spz-hero-copy {
   width: 100%;
   max-width: 1100px;
   text-align: center;
+
+  @include mobile() {
+    margin-bottom: 1px;
+  }
 }
 
 .spz_3009_v .spz-hero-title {
@@ -185,8 +183,6 @@ body.spz_3009_v {
   letter-spacing: 0.25rem;
   text-align: center;
 }
-
-
 
 .spz_3009_v .spz-hero-title span {
   display: block;
@@ -215,7 +211,7 @@ body.spz_3009_v {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 32px;
+  padding: 31px 32px 32px;
   background: #fff;
   border: 6px solid rgba(41, 178, 96, 0.5);
   border-radius: 22px;
@@ -223,17 +219,50 @@ body.spz_3009_v {
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #29B260 0%, rgba(41, 178, 96, 0.5) 0%, rgba(41, 178, 96, 0.15) 100%) border-box;
-  // transform: translateX(-1px);
+
+  &[data-spz-step="2"],
+  &[data-spz-step="3"] {
+    padding-top: 32px;
+
+    .spz-form-heading {
+      margin-top: -1.5px;
+    }
+
+    @include mobile() {
+      padding-top: 24.5px;
+
+      .spz-form-heading {
+        margin-top: -1px;
+      }
+
+      .spz-form-target {
+        margin-top: -1px;
+      }
+    }
+  }
 }
 
-.spz_3009_v .spz-form-title {
-  margin: 0;
-  font-weight: 700;
-  font-size: 28px;
-  line-height: 33.6px;
-  letter-spacing: 0.25px;
-  color: var(--spz-ink);
-  text-align: center;
+/* stepper (non-clickable progress graphic) */
+.spz_3009_v .spz-form-steps-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 26px;
+}
+
+.spz_3009_v .spz-form-steps {
+  display: none;
+  width: 218px;
+  max-width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.spz_3009_v .spz-form-card[data-spz-step="1"] .spz-form-steps-1,
+.spz_3009_v .spz-form-card[data-spz-step="2"] .spz-form-steps-2,
+.spz_3009_v .spz-form-card[data-spz-step="3"] .spz-form-steps-3 {
+  display: block;
 }
 
 .spz_3009_v .spz-form-heading {
@@ -242,265 +271,158 @@ body.spz_3009_v {
   align-items: center;
   gap: 8px;
   width: 100%;
+  margin-bottom: 2px;
+
+  @include mobile() {
+    margin-bottom: 1.5px;
+  }
 }
 
-.spz_3009_v .spz-form-subtitle {
+.spz_3009_v .spz-form-title {
   margin: 0;
-  font-family: "proxima-nova", "proxima-fallback", Arial, sans-serif;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.6;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 33.6px;
   letter-spacing: 0.25px;
-  color: var(--spz-ghost);
+  color: #050605;
   text-align: center;
 }
 
-.spz_3009_v .spz-form-subtitle[hidden] {
-  display: none !important;
-}
-
-/* Progress indicator is visual only — not a control. */
-.spz_3009_v .spz-stepper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 218px;
-  height: 26px;
-  margin: 0 auto;
-  pointer-events: none;
-  user-select: none;
-}
-
-.spz_3009_v .spz-step-node {
-  position: relative;
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-  border: 4px solid #d6dbda;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.spz_3009_v .spz-step-node.is-current {
-  border-color: #29b260;
-}
-
-.spz_3009_v .spz-step-node.is-done {
-  border: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='4 5 16 16' fill='none'%3E%3Ccircle cx='12' cy='13' r='8' fill='%2329B260'/%3E%3Cpath d='M15.955 10.6516C16.2478 10.9445 16.2478 11.4194 15.955 11.7123L11.7123 15.955C11.5291 16.138 11.2748 16.2067 11.0383 16.1607C10.9441 16.1424 10.8527 16.1057 10.7697 16.0509C10.749 16.0372 10.7286 16.0227 10.709 16.0067L10.6517 15.955L8.53033 13.8336C8.23753 13.5408 8.23768 13.0659 8.53033 12.773C8.82322 12.4801 9.2981 12.4801 9.59099 12.773L11.182 14.364L14.8943 10.6516C15.1872 10.3588 15.6621 10.3588 15.955 10.6516Z' fill='white'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
-}
-
-.spz_3009_v .spz-step-node.is-done::after {
-  content: none;
-}
-
-.spz_3009_v .spz-step-bar {
-  width: 83px;
-  height: 2px;
-  flex: 0 0 83px;
-  background: #d6dbda;
-}
-
-.spz_3009_v .spz-step-bar.is-done {
-  background: #29b260;
-}
-
-.spz_3009_v .spz-back {
-  position: absolute;
-  top: 37px;
-  left: 32px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.spz_3009_v .spz-form-subtitle {
+  display: none;
   margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #303735;
-  font-family: "proxima-nova", "proxima-fallback", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
+  font-family: "proxima-nova", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 25.6px;
+  letter-spacing: 0.25px;
+  color: #89908E;
+  text-align: center;
 }
 
-.spz_3009_v .spz-back-icon path {
-  fill: #46524f;
-}
-
-.spz_3009_v .spz-back:hover,
-.spz_3009_v .spz-back:focus-visible {
-  color: #9756ff;
-}
-
-.spz_3009_v .spz-back:hover .spz-back-icon path,
-.spz_3009_v .spz-back:focus-visible .spz-back-icon path {
-  fill: #9756ff;
-}
-
-.spz_3009_v .spz-back[hidden] {
-  display: none !important;
-}
-
-.spz_3009_v .spz-back-icon {
+.spz_3009_v .spz-form-card[data-spz-step="1"] .spz-form-subtitle {
   display: block;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
 }
 
+/* ===== Step 1 — software selection cards ===== */
 .spz_3009_v .spz-software {
+  grid-column: 1 / -1;
+  order: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spz_3009_v .spz-software-grid {
   display: flex;
   gap: 16px;
   width: 100%;
 }
 
-.spz_3009_v .spz-software[hidden] {
-  display: none !important;
-}
-
-.spz_3009_v .spz-software-option {
+.spz_3009_v .spz-software-card {
   position: relative;
-  display: flex;
   flex: 1 1 0;
+  min-width: 0;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-width: 0;
   min-height: 134px;
-  margin: 0;
-  padding: 20px 16px;
-  border: 1px solid #d6dbda;
-  border-radius: 12px;
+  padding: 20px;
   background: #fff;
-  color: #89908e;
-  font-family: "proxima-nova", "proxima-fallback", Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.25px;
+  border: 1px solid #D6DBDA;
+  border-radius: 12px;
+  font-family: "proxima-nova", sans-serif;
   text-align: center;
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.spz_3009_v .spz-software-option:hover,
-.spz_3009_v .spz-software-option:focus-visible {
-  border-color: #9756ff;
+.spz_3009_v .spz-software-card:hover {
+  border-color: #9756FF;
 }
 
-.spz_3009_v .spz-software-option.is-selected,
-.spz_3009_v .spz-software-option.is-selected:hover,
-.spz_3009_v .spz-software-option.is-selected:focus-visible {
-  border-color: #9756ff;
+.spz_3009_v .spz-software-card.is-selected {
+  border-color: #9756FF;
   background: rgba(151, 86, 255, 0.1);
-  color: #050605;
-}
-
-.spz_3009_v .spz-software-option.is-selected .spz-software-icon {
-  color: #9756ff;
 }
 
 .spz_3009_v .spz-software-radio {
   position: absolute;
   top: 10px;
   left: 10px;
-  box-sizing: border-box;
   width: 20px;
   height: 20px;
-  border: 2px solid #89908e;
   border-radius: 50%;
-  background: #fff;
+  border: 2px solid #89908E;
+  box-sizing: border-box;
 }
 
-.spz_3009_v .spz-software-option.is-selected .spz-software-radio {
-  border: 6px solid #9756ff;
+.spz_3009_v .spz-software-card.is-selected .spz-software-radio {
+  border: 6px solid #9756FF;
 }
 
 .spz_3009_v .spz-software-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 32px;
   height: 32px;
-  color: #89908e;
+  background-color: #89908E;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
-.spz_3009_v .spz-software-icon svg {
-  display: block;
-  width: 32px;
-  height: 32px;
+.spz_3009_v .spz-software-icon-qms {
+  -webkit-mask-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_svg/v1793806711/greenlightguru/3009/software_1.svg");
+  mask-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_svg/v1793806711/greenlightguru/3009/software_1.svg");
 }
 
-.spz_3009_v .spz-software.is-invalid .spz-software-option:not(:hover):not(.is-selected) {
-  border-color: #f53f3a;
+.spz_3009_v .spz-software-icon-cdc {
+  -webkit-mask-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_svg/v1793806711/greenlightguru/3009/medical-record_1.svg");
+  mask-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_svg/v1793806711/greenlightguru/3009/medical-record_1.svg");
+}
+
+.spz_3009_v .spz-software-card.is-selected .spz-software-icon {
+  background-color: #9756FF;
+}
+
+.spz_3009_v .spz-software-label {
+  font-family: "proxima-nova", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 25.6px;
+  letter-spacing: 0.25px;
+  color: #89908E;
+
+  @include mobile() {
+    padding: 0 20px;
+  }
+}
+
+.spz_3009_v .spz-software-card.is-selected .spz-software-label {
+  color: #050605;
 }
 
 .spz_3009_v .spz-software-error {
-  width: 100%;
-  margin: -8px 0 0;
-  color: #f53f3a;
-  font-family: "proxima-nova", "proxima-fallback", Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15px;
-  text-align: center;
-}
-
-.spz_3009_v .spz-software-error[hidden] {
-  display: none !important;
-}
-
-.spz_3009_v .spz-next {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 50px;
+  display: none;
   margin: 0;
-  padding: 16px 20px;
-  border: 0;
-  border-radius: 50px;
-  background: #9756ff;
-  color: #fff;
-  font-family: "proxima-nova", "proxima-fallback", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.spz_3009_v .spz-next:hover {
-  background: #803ee9;
-}
-
-.spz_3009_v .spz-next[hidden] {
-  display: none !important;
-}
-
-.spz_3009_v .spz-form-section .hs-form-private .dummy-cta {
-  width: 160px;
-  height: 50px;
-  border-radius: 50px;
-  background: #9756FF;
-  border: 0;
+  color: #F53F3A;
   font-family: "proxima-nova", sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #fff;
-  cursor: pointer;
-  outline: none;
-  transition: background-color 0.25s ease;
-  margin-top: 8px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 0.25px;
+}
+
+.spz_3009_v .spz-software.spz-invalid .spz-software-error {
+  display: block;
+}
+
+.spz_3009_v .spz-software.spz-invalid .spz-software-card:not(.is-selected) {
+  border-color: #F53F3A;
 }
 
 /* ===== Injected HubSpot form ===== */
@@ -562,6 +484,7 @@ body.spz_3009_v {
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_email,
 .spz_3009_v .spz-form-target .hs-form-private .hs_what_describes_your_organization_best_,
+.spz_3009_v .spz-form-target .hs-form-private .hs_demo_product_dropdown,
 .spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market,
 .spz_3009_v .spz-form-target .hs-form-private .hs_what_types_of_products_does_your_pharmaceutical_company_develop_,
 .spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware,
@@ -573,14 +496,94 @@ body.spz_3009_v {
 .spz_3009_v .spz-form-target .hs-form-private .hs_firstname,
 .spz_3009_v .spz-form-target .hs-form-private .hs_lastname,
 .spz_3009_v .spz-form-target .hs-form-private .hs_phone,
-.spz_3009_v .spz-form-target .hs-form-private .hs_dropdown_country,
 .spz_3009_v .spz-form-target .hs-form-private .hs_us_state,
-.spz_3009_v .spz-form-target .hs-form-private .hs_canadian_province {
+.spz_3009_v .spz-form-target .hs-form-private .hs_canadian_province,
+.spz_3009_v .spz-form-target .hs-form-private .hs_company {
   grid-column: span 1;
 }
 
+/* Country: full width by default (non-US), half when US/Canada so State fits beside */
+.spz_3009_v .spz-form-target .hs-form-private .hs_dropdown_country {
+  grid-column: 1 / -1;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country {
+  grid-column: span 1;
+}
+
+/* Nested HubSpot dependent field: keep country + region on one row */
+.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country:has(.hs_us_state),
+.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country:has(.hs_canadian_province) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ===== Field ordering within the step grid ===== */
+.spz_3009_v .spz-form-target .hs-form-private .hs_email {
+  order: 10;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_firstname {
+  order: 11;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_lastname {
+  order: 12;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_what_describes_your_organization_best_ {
+  order: 13;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware {
+  order: 14;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market {
+  order: 15;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_what_types_of_products_does_your_pharmaceutical_company_develop_ {
+  order: 16;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_what_is_your_role_at_your_academic_institution_ {
+  order: 17;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_are_you_planning_a_clinical_study__registry__or_a_survey_ {
+  order: 20;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_dropdown_country {
+  order: 30;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_us_state,
+.spz_3009_v .spz-form-target .hs-form-private .hs_canadian_province {
+  order: 31;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_phone {
+  order: 32;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_company {
+  order: 33;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .legal-consent-container {
+  order: 38;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_submit {
+  order: 40;
+}
+
 /* hidden hubspot fields */
-.spz_3009_v .spz-form-target .hs-form-private .hs_demo_product_dropdown,
 .spz_3009_v .spz-form-target .hs-form-private .hs_demo_request_form_type,
 .spz_3009_v .spz-form-target .hs-form-private .hs_would_you_like_demo_,
 .spz_3009_v .spz-form-target .hs-form-private .hs_cro1,
@@ -593,13 +596,47 @@ body.spz_3009_v {
   display: none !important;
 }
 
-/* ---- 3 steps: inactive fields stay in the form so values survive Back and refresh prefill ---- */
-.spz_3009_v .spz-form-card[data-step="1"] .spz-form-target {
-  display: none;
+/* ===== Multi-step visibility ===== */
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-1 .hs-form-field:not([data-spz-step="1"]),
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-2 .hs-form-field:not([data-spz-step="2"]),
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-3 .hs-form-field:not([data-spz-step="3"]) {
+  display: none !important;
 }
 
-.spz_3009_v .spz-form-card[data-step="2"] .spz-step3-only,
-.spz_3009_v .spz-form-card[data-step="3"] .spz-step2-only {
+/* software cards replace the native product dropdown */
+.spz_3009_v .spz-form-target .hs-form-private .hs_demo_product_dropdown {
+  display: none !important;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-2 .spz-software,
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-3 .spz-software {
+  display: none !important;
+}
+
+/* disclaimer appears only on the final step */
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-1 .legal-consent-container,
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-2 .legal-consent-container {
+  display: none !important;
+}
+
+/* native submit only on the final step */
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-1 .hs_submit,
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-2 .hs_submit {
+  display: none !important;
+}
+
+/* NEXT button on steps 1 & 2 only */
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-3 .spz-3009-form-next {
+  display: none !important;
+}
+
+/* BACK hidden on the first step */
+.spz_3009_v .spz-form-target .hs-form-private.spz-step-1 .spz-3009-form-back {
+  display: none !important;
+}
+
+/* error roll-up hidden — field-level errors are used instead */
+.spz_3009_v .spz-form-target .hs-form-private .hs_error_rollup {
   display: none !important;
 }
 
@@ -656,18 +693,6 @@ body.spz_3009_v {
   display: none;
 }
 
-@keyframes spz3009reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* native labels -> screen-reader only */
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field>label {
   position: absolute;
@@ -710,6 +735,10 @@ body.spz_3009_v {
   color: var(--spz-text);
   outline: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  @include mobile() {
+    border-radius: 4px;
+  }
 }
 
 /* Beat HubSpot's select.hs-input { width: auto } (sizes to longest option). */
@@ -743,12 +772,6 @@ body.spz_3009_v {
   color: var(--spz-text);
 }
 
-/* .spz_3009_v .spz-form-target .hs-form-private input.hs-input:not([type="checkbox"]):not([type="radio"]):hover,
-.spz_3009_v .spz-form-target .hs-form-private select.hs-input:hover,
-.spz_3009_v .spz-form-target .hs-form-private textarea.hs-input:hover {
-    border-color: #b6bdbc !important;
-} */
-
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:not([type="checkbox"]):not([type="radio"]):focus,
 .spz_3009_v .spz-form-target .hs-form-private select.hs-input:focus,
 .spz_3009_v .spz-form-target .hs-form-private textarea.hs-input:focus {
@@ -756,13 +779,13 @@ body.spz_3009_v {
   box-shadow: none;
 }
 
-/* phone (intl-phone) */
+/* phone (intl-phone) — compact country select + number, every country */
 .spz_3009_v .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 8px;
+  gap: 16px;
   width: 100%;
 }
 
@@ -771,8 +794,9 @@ body.spz_3009_v {
 }
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_phone select.hs-input {
-  width: 90px;
-  flex: 0 0 90px;
+  width: 96px;
+  min-width: 90px;
+  flex: 0 0 96px;
   padding-right: 26px;
   background-position: right 9px center;
   text-overflow: ellipsis;
@@ -785,80 +809,6 @@ body.spz_3009_v {
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_phone input[type="hidden"] {
   display: none;
-}
-
-/* Country is full width until a state/province field shares its row.
-   Phone stays beside Company on every country. */
-.spz_3009_v .spz-form-target .hs-form-private:not(.US-selected) .hs_dropdown_country {
-  grid-column: 1 / -1;
-}
-
-.spz_3009_v .spz-form-target .hs-form-private .hs_company,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone {
-  grid-column: span 1;
-}
-
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_us_state,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_canadian_province {
-  grid-column: span 1;
-}
-
-/* Nested HubSpot dependent field: keep country + region on one row */
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country:has(.hs_us_state),
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country:has(.hs_canadian_province) {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone,
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 16px !important;
-  width: 100% !important;
-}
-
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone select.hs-input,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone select,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone select.hs-input,
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone select,
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone select.hs-input,
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"].US-selected fieldset .hs-fieldtype-intl-phone select,
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form.US-selected .hs-fieldtype-intl-phone select,
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private.US-selected .hs-fieldtype-intl-phone select,
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone select,
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone select,
-.spz_3009_v #hs_cos_wrapper_widget_1764067940942_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected .hs-fieldtype-intl-phone select {
-  width: 90px !important;
-  flex: 0 0 90px !important;
-  min-width: 0 !important;
-  max-width: 90px !important;
-  margin: 0 !important;
-  padding-right: 26px !important;
-  background-position: right 9px center !important;
-}
-
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone input[type="tel"].hs-input,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"].US-selected fieldset .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"],
-.spz_3009_v #hs_cos_wrapper_widget_1764067940942_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected .hs-fieldtype-intl-phone input[type="tel"] {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  margin: 0 !important;
 }
 
 /* floating labels */
@@ -901,9 +851,7 @@ body.spz_3009_v {
   color: var(--spz-text);
 }
 
-/* Chrome paints the suggestion inside the field on hover. Lift that label into
-   the focus style so it does not sit on the preview text. It drops back when
-   the pointer leaves, because this only matches the preview state. */
+/* Chrome paints the suggestion inside the field on hover — lift the label with it. */
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:not(.hs_phone):has(input:-internal-autofill-previewed)>.spz-float-label,
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:not(.hs_phone):has(textarea:-internal-autofill-previewed)>.spz-float-label,
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:not(.hs_phone):has(select:-internal-autofill-previewed)>.spz-float-label {
@@ -968,8 +916,7 @@ body.spz_3009_v {
   padding: 0 !important;
 }
 
-/* Phone error sits under the number input — same offsets as true control.
-   Full margin shorthand + error-state specificity so the generic error rule cannot reset left. */
+/* Phone error sits under the number input. */
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone .spz-error-msg,
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone .hs-error-msgs,
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .spz-error-msg,
@@ -985,14 +932,7 @@ body.spz_3009_v {
   line-height: 15px;
 }
 
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone .spz-error-msg,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone .hs-error-msgs,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .spz-error-msg,
-.spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .hs-error-msgs {
-  margin: 4px 0 0 106px !important;
-}
-
-/* disclaimer */
+/* disclaimer (control text, restyled) */
 .spz_3009_v .spz-form-target .hs-form-private .legal-consent-container {
   grid-column: 1 / -1;
   margin-top: 7px;
@@ -1010,6 +950,9 @@ body.spz_3009_v {
   letter-spacing: 0.25px;
   color: var(--spz-ghost);
   text-align: left;
+  @include mobile(){
+    margin-right: -1px;
+  }
 }
 
 .spz_3009_v .spz-form-target .hs-form-private .legal-consent-container a {
@@ -1022,7 +965,7 @@ body.spz_3009_v {
   text-decoration: underline;
 }
 
-/* submit — native hidden, dummy CTA drives all steps */
+/* submit (native) + custom Next / Back */
 .spz_3009_v .spz-form-target .hs-form-private .hs_submit {
   grid-column: 1 / -1;
   margin: 0;
@@ -1033,7 +976,7 @@ body.spz_3009_v {
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_submit input.hs-button,
 .spz_3009_v .spz-form-target .hs-form-private .hs_submit button {
-  width: 100%;
+  width: 100% !important;
   height: 50px;
   padding: 15px 20px !important;
   border: none !important;
@@ -1056,13 +999,79 @@ body.spz_3009_v {
   background: #803EE9 !important;
 }
 
-/* remaining dependent / error fields span both columns */
-.spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(select[name="number_of_products_to_market"]),
-.spz_3009_v .spz-form-target .hs-form-private .hs_error_rollup {
+.spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-next {
+  order: 41;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 50px;
+  background: #9756FF;
+  color: #fff;
+  font-family: "proxima-nova", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-next:hover {
+  background: #803EE9;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-back {
+  position: absolute;
+  top: 34px;
+  left: 32px;
+  z-index: 3;
+  order: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: #303735;
+  font-family: "proxima-nova", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    color: #9756FF;
+
+    svg {
+      path {
+        fill: #9756FF;
+      }
+    }
+  }
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-back .spz-form-back-arrow {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+/* remaining dependent fields span both columns */
+.spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(select[name="number_of_products_to_market"]) {
   grid-column: span 2;
 }
 
-/* Org-type dependents (#3006 parity): number-of-products select + software checkboxes */
+/* Org-type dependents: software checkboxes + role/type selects */
 .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-checkbox>label,
 .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-radio>label,
 .spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware>label {
@@ -1229,7 +1238,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 }
 
 /* autofill */
-
 @keyframes spz3009autofill {
   from {
     opacity: 0.999;
@@ -1250,8 +1258,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   animation: spz3009autofill 0.01s;
 }
 
-/* Suggestion hover matches :-webkit-autofill and would start the autofill
-   animation. Hold it until the suggestion is actually chosen. */
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-internal-autofill-previewed,
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-internal-autofill-previewed:hover,
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-internal-autofill-previewed:focus,
@@ -1316,8 +1322,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   flex-shrink: 0;
 }
 
-/* Pixel distance is set in JS. A percentage shift is resolved against whatever
-   width the track has on the first frame, which is wrong until logos decode. */
 .spz_3009_v .spz-social-track.spz-marquee-ready {
   -webkit-animation: spz-3009-marquee 45s linear infinite;
   animation: spz-3009-marquee 45s linear infinite;
@@ -1377,14 +1381,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   }
 }
 
-/* cards can never be clicked */
-
-/* quote cards */
-
-/* stat card (50%) */
-
-/* review badges (Capterra / G2) */
-
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(.hs-error-msgs):not(.hs_phone):not(.spz-error-cleared) .spz-float-label {
   text-overflow: ellipsis;
   overflow: hidden;
@@ -1396,7 +1392,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   display: none;
 }
 
-/* ===== Footer (kept from #3009) ===== */
+/* ===== Footer ===== */
 .spz_3009_v .spz-site-footer {
   position: relative;
   z-index: 1;
@@ -1477,9 +1473,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   border-color: #6B7270 !important;
 }
 
-
 /* ===== Media queries ===== */
-
 @media (prefers-reduced-motion: reduce) {
 
   .spz_3009_v .spz-social-track,
@@ -1489,15 +1483,12 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   }
 }
 
-
 @media only screen and (min-width: 1600px) and (max-width: 1919.98px) {
-
   .spz_3009_v .spz-form-card {
     box-shadow: 0 7px 24px rgba(48, 55, 53, 0.16);
   }
 }
 
-/* 1920 art (3840×1246) from 1600px until the 2560 art takes over. */
 @media only screen and (min-width: 1600px) {
   .spz_3009_v .spz-form-hero {
     background-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_auto/greenlightguru/3008/bg-1920_1.webp");
@@ -1510,7 +1501,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 
 @media only screen and (min-width: 1920px) {
   .spz_3009_v .spz-form-card {
-    gap: 34px;
+    gap: 24px;
     padding: 39px 40px 39px;
   }
 
@@ -1518,8 +1509,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     padding-bottom: 24px;
   }
 
-  /* Floor is the art ratio minus this padding, so the closed hero
-       stays the same height it had with aspect-ratio. */
   .spz_3009_v .spz-form-hero::before {
     padding-top: calc(100% * 1246 / 3840 - 24px);
   }
@@ -1529,10 +1518,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     gap: 28px;
   }
 
-  /* Same as 2100+: logo row sits just above the footer, not under the curve. */
-  .spz_3009_v .spz-social,
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-social {
-    transform: none;
+  .spz_3009_v .spz-social {
     margin-top: auto;
     padding: 10px 0 60px;
     gap: 24px;
@@ -1542,19 +1528,10 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     margin-top: 0;
   }
 
-  .spz-form-section.spz-3009-expanded .spz-form-hero-inner {
-    padding: 40px 20px 88px;
-  }
-
   .spz_3009_v .spz-social-track img {
     margin-right: 56px;
   }
-
 }
-
-/* Above 2100 the 2560 art is shown in full. The hero stays at least as tall as that
-   image when the form is closed, so the curve is not cropped up under the card.
-   Expand grows the hero downward and the logo row follows the card. */
 
 @media only screen and (min-width: 2100px) {
   .spz_3009_v .spz-form-hero {
@@ -1568,17 +1545,12 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     padding-top: calc(100% * 1246 / 5120);
   }
 
-  .spz_3009_v .spz-form-hero-inner,
-  .spz_3009_v.spz_3009_form_reveal .spz-form-hero-inner,
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-form-hero-inner {
+  .spz_3009_v .spz-form-hero-inner {
     padding: 40px 20px 60px;
     gap: 28px;
   }
 
-  /* Keep the logo row just above the footer. Free space stays under the curve. */
-  .spz_3009_v .spz-social,
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-social {
-    transform: none;
+  .spz_3009_v .spz-social {
     margin-top: auto;
     padding: 16px 0 40px;
     gap: 24px;
@@ -1590,9 +1562,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 }
 
 @media only screen and (min-width: 2560px) {
-
-  .spz_3009_v .spz-social,
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-social {
+  .spz_3009_v .spz-social {
     padding: 16px 0 59px;
     gap: 25px;
   }
@@ -1600,23 +1570,16 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   .spz_3009_v .spz-social-track img {
     margin-right: 72px;
   }
-
 }
 
 @media only screen and (max-width: 1220px) and (min-width: 1025px) {
-
   .spz_3009_v .spz-form-section img {
     object-fit: contain;
   }
 }
 
-/* ===== Tablet (<= 1023.98px) ===== */
-
+/* ===== Tablet (<= 1024px) ===== */
 @media (max-width: 1024px) {
-  // .spz_3009_v .spz-hero-title {
-  //     font-size: 44px;
-  // }
-
   .spz_3009_v .spz-form-section img {
     object-fit: contain;
   }
@@ -1643,16 +1606,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   .spz_3009_v .spz-site-footer {
     padding: 12px 40px;
   }
-
-  .spz-form-section.spz-3009-expanded .spz-social {
-    transform: translateY(-52px);
-    padding: 14px 0 8px;
-  }
-
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-form-hero-inner {
-    padding-bottom: 81px;
-  }
-
 }
 
 @media (max-width: 1023.98px) {
@@ -1660,7 +1613,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     padding: 12px 40px;
   }
 }
-
 
 @media only screen and (max-width: 991px) {
   .spz_3009_v .spz-hero-title {
@@ -1677,8 +1629,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   }
 }
 
-
-
 @media (max-width: 800px) {
   .spz_3009_v .spz-form-hero-inner {
     padding: 32px 40px 71px;
@@ -1688,15 +1638,9 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   .spz_3009_v .spz-social {
     padding: 0px 0 20px;
   }
-
-  .spz-form-section.spz-3009-expanded .spz-social {
-    transform: translateY(-24px);
-    padding: 14px 0 8px;
-  }
 }
 
 /* ===== Mobile (<= 767.98px) ===== */
-
 @media (max-width: 767.98px) {
   .spz_3009_v .spz-hero-title {
     font-size: 32px;
@@ -1719,16 +1663,11 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     align-items: flex-start;
   }
 
-  .spz_3009_v .spz-form-section.spz-3009-expanded .spz-form-hero-inner {
-    padding-bottom: 62px;
-  }
-
   .spz_3009_v .spz-form-card {
     width: 100%;
-    gap: 34px;
+    gap: 24px;
     padding: 24px;
     padding-top: 23px;
-    transform: translateX(0px);
   }
 
   .spz_3009_v .spz-form-target .hs-form-private .hs_submit {
@@ -1744,11 +1683,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     line-height: 22px;
   }
 
-  .spz-form-section.spz-3009-expanded .spz-social {
-    transform: translateY(-24px);
-    padding: 14px 0 26px;
-  }
-
   .spz_3009_v .spz-form-card {
     min-width: 0;
     max-width: calc(100% + 12px);
@@ -1756,7 +1690,48 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     margin-right: -6px;
     width: calc(100% + 12px);
     border-radius: 14px;
-    padding-bottom: 30px;
+    padding-bottom: 32px;
+  }
+
+  /* software cards stack */
+  .spz_3009_v .spz-software-grid {
+    flex-direction: column;
+  }
+
+  .spz_3009_v .spz-software-card {
+    width: 100%;
+  }
+
+  /* Back becomes a full-width outlined button below Next/Submit */
+  .spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-back {
+    position: static;
+    order: 42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 50px;
+    margin-top: 0;
+    padding: 15px 20px;
+    border: 2px solid #9756FF;
+    border-radius: 50px;
+    background: #fff;
+    color: #303735;
+    margin-top: -8px;
+
+    svg {
+      display: none;
+    }
+    &:hover{
+      background: #803EE9;
+      color: #fff;
+      border-color: #803EE9;
+    }
+  }
+
+  .spz_3009_v .spz-form-target .hs-form-private .spz-3009-form-back .spz-form-back-arrow {
+    display: none;
   }
 
   .spz_3009_v .spz-form-target,
@@ -1772,6 +1747,7 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   }
 
   .spz_3009_v .spz-form-target .hs-form-private .hs-form-field,
+  .spz_3009_v .spz-form-target .hs-form-private .hs_dropdown_country,
   .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_dropdown_country,
   .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_us_state,
   .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_canadian_province {
@@ -1783,8 +1759,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* HubSpot sets select.hs-input { width: auto }, so State / Country / product
-       dropdowns grow to the longest option and stretch every 100% field. */
   .spz_3009_v .spz-form-target .hs-form-private input.hs-input:not([type="checkbox"]):not([type="radio"]),
   .spz_3009_v .spz-form-target .hs-form-private select.hs-input,
   .spz_3009_v .spz-form-target .hs-form-private textarea.hs-input {
@@ -1794,35 +1768,11 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     box-sizing: border-box !important;
   }
 
-  .spz_3009_v .spz-software {
-    flex-direction: column;
-  }
-
-  .spz_3009_v .spz-back {
-    left: 24px;
-  }
-
-  /* Keep the progress marks clear of the Back control on a narrow card. */
-  .spz_3009_v .spz-form-card:not([data-step="1"]) .spz-stepper {
-    width: auto;
-    margin-left: 88px;
-    margin-right: 8px;
-  }
-
-  .spz_3009_v .spz-form-card:not([data-step="1"]) .spz-step-bar {
-    width: 36px;
-    flex-basis: 36px;
-  }
-
-  /* Phone country code and number stay on one row; the other fields stack. */
+  /* Phone stacks: country select + number both full width */
   .spz_3009_v .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone,
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form .hs-fieldtype-intl-phone,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone {
+  .spz_3009_v .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone {
     display: flex !important;
-    flex-direction: row !important;
+    flex-direction: column !important;
     flex-wrap: nowrap !important;
     align-items: stretch !important;
     gap: 16px !important;
@@ -1831,51 +1781,9 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     min-width: 0 !important;
   }
 
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone select.hs-input,
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone select,
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone select.hs-input,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone select.hs-input,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone select,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone select.hs-input,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form .hs-fieldtype-intl-phone select,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form .hs-fieldtype-intl-phone select.hs-input,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"] fieldset .hs-fieldtype-intl-phone select,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone select,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone select.hs-input,
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"].US-selected fieldset .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form.US-selected .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private.US-selected .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176 fieldset.form-columns-1 .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09 fieldset.form-columns-1 .hs-fieldtype-intl-phone select,
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone select {
-    flex: 0 0 90px !important;
-    width: 90px !important;
-    max-width: 90px !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-  }
-
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone input[type="tel"].hs-input,
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone input[type="tel"].hs-input,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs_phone div.hs-input.hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"] fieldset .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v [id*="hs_cos_wrapper_widget"] form[class*="hs-form"].US-selected fieldset .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ form.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-private.US-selected .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176 fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-ed3e533e-40c2-419f-ba0d-003c771ea176.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09 fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"],
-  .spz_3009_v #hs_cos_wrapper_widget_1650491352044_ .hs-form-5f1f29b0-b0ab-4892-9de3-ef83dc30cf09.US-selected fieldset.form-columns-1 .hs-fieldtype-intl-phone input[type="tel"] {
+  .spz_3009_v #main-content .spz-form-target .hs-form-private .hs_phone select.hs-input,
+  .spz_3009_v #main-content .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone select,
+  .spz_3009_v #main-content .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone select.hs-input {
     flex: 0 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1883,22 +1791,28 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     margin: 0 !important;
   }
 
+  .spz_3009_v .spz-form-target .hs-form-private .hs_phone input[type="tel"].hs-input,
+  .spz_3009_v .spz-form-target .hs-form-private .hs_phone .hs-fieldtype-intl-phone input[type="tel"],
+  .spz_3009_v .spz-form-target .hs-form-private .hs_phone div.hs-input.hs-fieldtype-intl-phone input[type="tel"] {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Stacked phone: error already sits under the number input. */
   .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone .spz-error-msg,
   .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone .hs-error-msgs,
   .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .spz-error-msg,
-  .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .hs-error-msgs,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone .spz-error-msg,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone .hs-error-msgs,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .spz-error-msg,
-  .spz_3009_v .spz-form-target .hs-form-private.US-selected .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .hs-error-msgs {
-    margin: 4px 0 0 106px !important;
+  .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.hs_phone:is(.spz-error, .spz-invalid) .hs-error-msgs {
+    margin: 4px 0 0 0 !important;
   }
 
   .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-radio ul.inputs-list li label {
     gap: 10px;
   }
 
-  /* Match control checkbox wrapping: don't shrink-wrap labels on mobile. */
   .spz_3009_v .spz-form-target .hs-form-private .hs-dependent-field:has(.hs_what_describes_your_organization_best_) .hs_simd_samd_hardware ul li,
   .spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware ul.inputs-list li,
   .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-checkbox ul.inputs-list li {
@@ -1939,10 +1853,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     gap: 25px;
   }
 
-  .spz_3009_v #hs_cos_wrapper_widget_1764067940942_ form[id*="hsForm_5f"] .hs-fieldtype-intl-phone select {
-    width: 100% !important;
-  }
-
   .spz_3009_v .spz-social-track img {
     margin-right: 45px;
   }
@@ -1951,12 +1861,9 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     background: none !important;
   }
 
-  /* Keep full-width fields on the explicit column so error-state span 2
-       cannot create an implicit 2nd track and sit fields side-by-side. */
   .spz_3009_v .spz-form-target .hs-form-private .hs-dependent-field .hs_are_you_planning_a_clinical_study__registry__or_a_survey_,
   .spz_3009_v .spz-form-target .hs-form-private .hs-dependent-field .hs_what_is_your_role_at_your_academic_institution_,
-  .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(select[name="number_of_products_to_market"]),
-  .spz_3009_v .spz-form-target .hs-form-private .hs_error_rollup {
+  .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(select[name="number_of_products_to_market"]) {
     grid-column: 1 / -1;
   }
 
@@ -2007,8 +1914,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   }
 }
 
-/* 360 art through 521px. From 421–521 the 768 art is shorter than the
-   hero copy, so its white curve cuts through the description. */
 @media only screen and (max-width: 521.98px) {
   .spz_3009_v .spz-form-hero {
     background-image: url("https://res.cloudinary.com/spiralyze/image/upload/f_auto/greenlightguru/3008/bg-360_1.webp");

@@ -124,6 +124,12 @@ $mobile: 767.98px;
   display: block;
   width: 100%;
   height: auto;
+
+  @include mobile() {
+    max-height: 830px;
+    object-fit: cover;
+    object-position: bottom;
+  }
 }
 
 .spz_7008_v .spz-7008-content {
@@ -1106,6 +1112,8 @@ $mobile: 767.98px;
 
     @include mobile() {
       display: block;
+      max-width: 320px;
+      margin: auto;
 
       img {
         &:first-child {
@@ -1245,6 +1253,55 @@ $mobile: 767.98px;
     }
   }
 
+  .spz-7008-section.spz-modal-open {
+    overflow: visible;
+  }
+
+  .spz-7008-section.spz-modal-open .spz-7008-content {
+    z-index: auto;
+  }
+
+  .spz-7008-form-dummy {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .spz-7008-form-wrap.spz-7008-form-in-modal {
+    position: fixed;
+    z-index: 10001;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(608px, calc(100% - 40px));
+    max-height: calc(100dvh - 32px);
+    margin: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private input.hs-input:not([type="checkbox"]),
+  .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private select.hs-input,
+  .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private textarea.hs-input {
+    border-radius: 8px;
+  }
+
+  .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs_submit .hs-button {
+    width: 150px;
+    margin-top: 7px;
+  }
+
   .spz_modal {
     position: fixed;
     top: 0;
@@ -1292,21 +1349,6 @@ $mobile: 767.98px;
     width: 100%;
     padding: 40px 20px;
 
-    .form-wrapper {
-      border-radius: 20px;
-      padding: 40px;
-
-      .hs-form-private input.hs-input,
-      .hs-form-private select.hs-input,
-      .hs-form-private textarea.hs-input {
-        border-radius: 8px;
-      }
-
-      .hs_submit .hs-button {
-        width: 150px;
-        margin-top: 7px;
-      }
-    }
   }
 
   .spz_modal_content {
@@ -1343,8 +1385,7 @@ $mobile: 767.98px;
       >div {
 
         &:nth-of-type(1),
-        &:nth-of-type(2),
-        &:nth-of-type(4) {
+        &:nth-of-type(2) {
           display: none;
         }
       }

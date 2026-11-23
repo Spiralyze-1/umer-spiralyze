@@ -73,6 +73,13 @@
   width: 100%;
   height: auto;
 }
+@media (max-width: 767.98px) {
+  .spz_7008_v .spz-7008-bg img {
+    max-height: 830px;
+    object-fit: cover;
+    object-position: bottom;
+  }
+}
 
 .spz_7008_v .spz-7008-content {
   position: relative;
@@ -1004,6 +1011,8 @@
 @media (max-width: 767.98px) {
   .spz_7008_v .mobile_awards {
     display: block;
+    max-width: 320px;
+    margin: auto;
   }
   .spz_7008_v .mobile_awards img:first-child {
     margin-bottom: 24px;
@@ -1135,6 +1144,48 @@
 .spz_7008_v .custom_cta:hover {
   background: #803EE9;
 }
+.spz_7008_v .spz-7008-section.spz-modal-open {
+  overflow: visible;
+}
+.spz_7008_v .spz-7008-section.spz-modal-open .spz-7008-content {
+  z-index: auto;
+}
+.spz_7008_v .spz-7008-form-dummy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal {
+  position: fixed;
+  z-index: 10001;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(608px, 100% - 40px);
+  max-height: calc(100dvh - 32px);
+  margin: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal::-webkit-scrollbar {
+  display: none;
+}
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  border-radius: 20px;
+  padding: 40px;
+}
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private input.hs-input:not([type=checkbox]),
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private select.hs-input,
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs-form-private textarea.hs-input {
+  border-radius: 8px;
+}
+.spz_7008_v .spz-7008-form-wrap.spz-7008-form-in-modal .form-wrapper .hs_submit .hs-button {
+  width: 150px;
+  margin-top: 7px;
+}
 .spz_7008_v .spz_modal {
   position: fixed;
   top: 0;
@@ -1178,19 +1229,6 @@
   width: 100%;
   padding: 40px 20px;
 }
-.spz_7008_v .spz_modal_wrapper .form-wrapper {
-  border-radius: 20px;
-  padding: 40px;
-}
-.spz_7008_v .spz_modal_wrapper .form-wrapper .hs-form-private input.hs-input,
-.spz_7008_v .spz_modal_wrapper .form-wrapper .hs-form-private select.hs-input,
-.spz_7008_v .spz_modal_wrapper .form-wrapper .hs-form-private textarea.hs-input {
-  border-radius: 8px;
-}
-.spz_7008_v .spz_modal_wrapper .form-wrapper .hs_submit .hs-button {
-  width: 150px;
-  margin-top: 7px;
-}
 .spz_7008_v .spz_modal_content {
   position: relative;
   width: 100%;
@@ -1212,6 +1250,6 @@
 .spz_7008_v.spz_webinar_ty main form .hs-error-msgs {
   margin-bottom: 0;
 }
-.spz_7008_v.spz_webinar_ty #hs_cos_wrapper_flexible_column > div:nth-of-type(1), .spz_7008_v.spz_webinar_ty #hs_cos_wrapper_flexible_column > div:nth-of-type(2), .spz_7008_v.spz_webinar_ty #hs_cos_wrapper_flexible_column > div:nth-of-type(4) {
+.spz_7008_v.spz_webinar_ty #hs_cos_wrapper_flexible_column > div:nth-of-type(1), .spz_7008_v.spz_webinar_ty #hs_cos_wrapper_flexible_column > div:nth-of-type(2) {
   display: none;
 }/*# sourceMappingURL=v1.css.map */
