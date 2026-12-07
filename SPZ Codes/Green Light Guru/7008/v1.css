@@ -5,7 +5,6 @@
 .spz_7008_v .spz-7008-section *,
 .spz_7008_v .spz-7008-section *::before,
 .spz_7008_v .spz-7008-section *::after {
-  -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -60,7 +59,8 @@
   line-height: 0;
   pointer-events: none;
   -webkit-user-select: none;
-  user-select: none;
+  -moz-user-select: none;
+       user-select: none;
 }
 
 @media (min-width: 3000px) {
@@ -76,23 +76,18 @@
 @media (max-width: 767.98px) {
   .spz_7008_v .spz-7008-bg img {
     max-height: 830px;
-    object-fit: cover;
-    object-position: bottom;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: bottom;
+       object-position: bottom;
   }
 }
 
 .spz_7008_v .spz-7008-content {
   position: relative;
   z-index: 1;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   gap: 29.5px;
   width: 100%;
@@ -100,29 +95,16 @@
 
 /* heading block */
 .spz_7008_v .spz-7008-head {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   gap: 21.5px;
   width: 100%;
 }
 
 .spz_7008_v .spz-7008-thanks {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
   gap: 13px;
 }
@@ -130,7 +112,6 @@
 .spz_7008_v .spz-7008-thanks-icon {
   width: 36px;
   height: auto;
-  -ms-flex-negative: 0;
   flex-shrink: 0;
   display: block;
   transform: translateY(-1.5px);
@@ -146,15 +127,8 @@
 }
 
 .spz_7008_v .spz-7008-headings {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   gap: 8px;
 }
@@ -192,19 +166,10 @@
   padding: 31.5px 32px 32px;
   border: 4px solid transparent;
   border-radius: 12px;
-  background: -webkit-gradient(linear, left top, left bottom, from(#fff), to(#fff)) padding-box, -webkit-gradient(linear, left bottom, right top, from(#02b5eb), to(#7a34e8)) border-box;
   background: linear-gradient(#fff, #fff) padding-box, linear-gradient(to top right, #02b5eb, #7a34e8) border-box;
-  -webkit-box-shadow: 0 12px 64px rgba(48, 55, 53, 0.16);
   box-shadow: 0 12px 64px rgba(48, 55, 53, 0.16);
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: stretch;
-  -ms-flex-align: stretch;
   align-items: stretch;
   gap: 25px;
 }
@@ -229,7 +194,6 @@
 .spz_7008_v .spz-7008-form-wrap .hs-form-private {
   width: 100%;
   margin: 0;
-  display: -ms-grid;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
@@ -302,7 +266,6 @@
 }
 
 .spz_7008_v.spz_7008_form_reveal .spz-7008-form-wrap .hs-form-private > fieldset.form-columns-1:not(.spz_email_field):not(:has(.legal-consent-container)) {
-  -webkit-animation: spz7008reveal 0.42s ease both;
   animation: spz7008reveal 0.42s ease both;
 }
 
@@ -316,28 +279,13 @@
 .spz_7008_v .spz-7008-form-wrap .hs-form-private.spz-7008-expanded .hs_canadian_province {
   display: block;
 }
-
-@-webkit-keyframes spz7008reveal {
-  from {
-    opacity: 0;
-    -webkit-transform: translateY(-10px);
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    -webkit-transform: none;
-    transform: none;
-  }
-}
 @keyframes spz7008reveal {
   from {
     opacity: 0;
-    -webkit-transform: translateY(-10px);
     transform: translateY(-10px);
   }
   to {
     opacity: 1;
-    -webkit-transform: none;
     transform: none;
   }
 }
@@ -380,8 +328,6 @@
   letter-spacing: 0.25px;
   color: var(--spz-text);
   outline: none;
-  -webkit-transition: border-color 0.18s ease, box-shadow 0.18s ease;
-  -o-transition: border-color 0.18s ease, box-shadow 0.18s ease;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -428,8 +374,6 @@
 
 /* phone (intl-phone) */
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_phone .hs-fieldtype-intl-phone {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
   gap: 8px;
   width: 100%;
@@ -437,18 +381,13 @@
 
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_phone select.hs-input {
   width: 96px;
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 96px;
   flex: 0 0 96px;
   padding-right: 26px;
   background-position: right 9px center;
-  -o-text-overflow: ellipsis;
   text-overflow: ellipsis;
 }
 
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_phone input[type=tel].hs-input {
-  -webkit-box-flex: 1;
-  -ms-flex: 1 1 auto;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -472,14 +411,11 @@
   white-space: nowrap;
   pointer-events: none;
   z-index: 2;
-  -webkit-transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-  -o-transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .input:has(select) + .spz-float-label {
   max-width: calc(100% - 48px);
-  -o-text-overflow: ellipsis;
   text-overflow: ellipsis;
   overflow: hidden;
 }
@@ -584,11 +520,7 @@
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_submit {
   grid-column: 1/-1;
   margin: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
 }
 
@@ -620,9 +552,6 @@
   color: #fff;
   cursor: pointer;
   outline: none;
-  -webkit-transition: background-color 0.18s ease, -webkit-transform 0.12s ease;
-  transition: background-color 0.18s ease, -webkit-transform 0.12s ease;
-  -o-transition: background-color 0.18s ease, transform 0.12s ease;
   transition: background-color 0.18s ease, transform 0.12s ease;
 }
 
@@ -632,8 +561,6 @@
 
 .spz_7008_v .spz-7008-form-wrap .hs-form-private .spz-7008-dummy-cta:active {
   background: #6c28d9;
-  -webkit-transform: translateY(1px);
-  -ms-transform: translateY(1px);
   transform: translateY(1px);
 }
 
@@ -703,7 +630,9 @@
   padding: 0;
   width: 16px !important;
   height: 16px;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   margin: 0 !important;
 }
@@ -720,7 +649,9 @@
 }
 
 .spz_7008_v .hs-form-private .hs-dependent-field:has(.hs_what_describes_your_organization_best_) .hs_simd_samd_hardware ul li label input:checked {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background: #9756ff;
   border-color: #9756ff !important;
 }
@@ -753,15 +684,8 @@
   position: relative;
   z-index: 1;
   background: #fff;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   gap: 42px;
   padding: 0 20px 79.5px;
@@ -786,51 +710,30 @@
 }
 
 .spz_7008_v .spz-7008-logos-marquee {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  width: -webkit-max-content;
   width: -moz-max-content;
   width: max-content;
-  -webkit-animation: spz7008marquee 50s linear infinite;
   animation: spz7008marquee 50s linear infinite;
 }
 
 .spz_7008_v .spz-7008-logos-track:hover .spz-7008-logos-marquee {
-  -webkit-animation-play-state: paused;
   animation-play-state: paused;
 }
 
 .spz_7008_v .spz-7008-logos-marquee img {
   height: 40px;
   width: auto;
-  -ms-flex-negative: 0;
   flex-shrink: 0;
   -o-object-fit: contain;
   object-fit: contain;
   margin-right: 80px;
 }
-
-@-webkit-keyframes spz7008marquee {
-  from {
-    -webkit-transform: translateX(0);
-    transform: translateX(0);
-  }
-  to {
-    -webkit-transform: translateX(-50%);
-    transform: translateX(-50%);
-  }
-}
 @keyframes spz7008marquee {
   from {
-    -webkit-transform: translateX(0);
     transform: translateX(0);
   }
   to {
-    -webkit-transform: translateX(-50%);
     transform: translateX(-50%);
   }
 }
@@ -853,19 +756,16 @@
 
 .spz_7008_v .spz-7008-logos-track::before {
   left: 0;
-  background: -o-linear-gradient(left, #fff 20%, rgba(255, 255, 255, 0));
   background: linear-gradient(to right, #fff 20%, rgba(255, 255, 255, 0));
 }
 
 .spz_7008_v .spz-7008-logos-track::after {
   right: 0;
-  background: -o-linear-gradient(right, #fff 20%, rgba(255, 255, 255, 0));
   background: linear-gradient(to left, #fff 20%, rgba(255, 255, 255, 0));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .spz_7008_v .spz-7008-logos-marquee {
-    -webkit-animation: none;
     animation: none;
   }
 }
@@ -891,8 +791,6 @@
     gap: 23px;
   }
   .spz_7008_v .spz-7008-thanks {
-    -webkit-box-align: start;
-    -ms-flex-align: start;
     align-items: flex-start;
   }
   .spz_7008_v .spz-7008-thanks-icon {
@@ -926,15 +824,11 @@
     grid-column: 1/-1;
   }
   .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_phone .hs-fieldtype-intl-phone {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: column;
     flex-direction: column;
   }
   .spz_7008_v .spz-7008-form-wrap .hs-form-private .hs_phone .hs-fieldtype-intl-phone select.hs-input {
     width: 100% !important;
     max-width: 100% !important;
-    -ms-flex: none;
     flex: none;
   }
   #hs_cos_wrapper_widget_1766409876766_ .hs-form-8c32b4c9-4f24-416f-90a5-7dff15e0ff0e .hs-fieldtype-intl-phone select {
@@ -1217,7 +1111,6 @@
   width: 100%;
   height: 100dvh;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.48) 100%);
-  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 .spz_7008_v .spz_modal_wrapper {

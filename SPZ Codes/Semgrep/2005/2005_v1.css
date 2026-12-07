@@ -53,7 +53,9 @@ body.spz_2005_v .spz-contact-grid {
   height: auto;
   z-index: 0;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 @media (min-width: 768px) and (max-width: 1023.98px) {
   body.spz_2005_v .spz-contact-grid {
@@ -632,7 +634,8 @@ body.spz_2005_v .spz-form-privacy a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-style: solid;
-  text-decoration-skip-ink: none;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
   text-decoration-thickness: auto;
   text-underline-offset: auto;
   text-underline-position: from-font;
@@ -722,7 +725,8 @@ body.spz_2005_v .spz-form-mount textarea.mktoField {
   line-height: 22.5px;
   outline: none;
   -webkit-appearance: none;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   text-overflow: ellipsis;
 }
 body.spz_2005_v .spz-form-mount input.mktoField:not([type=checkbox])::-webkit-input-placeholder, body.spz_2005_v .spz-form-mount input.mktoField:not([type=checkbox])::-webkit-textarea-placeholder,
@@ -755,6 +759,11 @@ body.spz_2005_v .spz-form-mount textarea.mktoField {
   line-height: 22px;
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 23, 23, 0.5) transparent;
+}
+
+body.spz_2005_v .spz-form-mount input.mktoField::-moz-placeholder, body.spz_2005_v .spz-form-mount textarea.mktoField::-moz-placeholder {
+  color: transparent;
+  opacity: 0;
 }
 
 body.spz_2005_v .spz-form-mount input.mktoField::placeholder,
@@ -805,7 +814,8 @@ body.spz_2005_v .spz-form-mount .spz-row--optin .mktoCheckboxList {
 
 body.spz_2005_v .spz-form-mount input[type=checkbox].mktoField {
   -webkit-appearance: none;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   flex: 0 0 auto;
   width: 20px !important;
   height: 20px;

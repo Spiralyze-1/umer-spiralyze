@@ -1,0 +1,29 @@
+#########################################################################
+####################### SPIRALYZE DEV PACKAGE ###########################
+#########################################################################
+
+
+############################## DISCLAIMER ###############################
+# This guide outlines the code and implementation steps for running     #
+# #6003 via your A/B testing platform. Although we have thoroughly      #
+# tested and validated this implementation to ensure smooth execution,  #
+# we strongly recommend that your development team review and adapt the #                                                                  
+# code as needed to align with your site's specific requirements. The   #
+# code dynamically modifies the page during loading, and in some cases, #
+# rewriting parts of it may offer better integration with your existing #
+# codebase.                                                             #
+#########################################################################
+
+
+################################ DETAILS ################################
+# Client: Greenlight Guru
+# Experiment: #6003 | Greenlight Guru | PDPs | Email Plus CTA
+# Experiment Plan Link: https://app.asana.com/1/77217210692853/project/1206002187116436/task/1218991717134973?focus=true
+# Design Link: https://www.figma.com/design/dYfRIFBDSocGZm8ETZyJP7/-6003-%257C-PDPs-%257C-Email-Plus-CTA
+# Devices: Responsive (Mobile and Desktop)
+#########################################################################
+
+
+############################ DOCUMENT CHANGES ###########################
+# Described the document changes in dev-package.html file
+

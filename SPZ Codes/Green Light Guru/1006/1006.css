@@ -188,6 +188,10 @@
 .spz-1006-hero-form:hover {
   background: #fff;
 }
+.spz-1006-hero-form:has(.spz-1006-hero-input:focus:not(:-moz-placeholder)) {
+  background: #fff;
+  border-color: #050605;
+}
 .spz-1006-hero-form:has(.spz-1006-hero-input:focus), .spz-1006-hero-form:has(.spz-1006-hero-input:focus:not(:placeholder-shown)) {
   background: #fff;
   border-color: #050605;
@@ -199,8 +203,15 @@
 .spz-1006-hero-form:has(.spz-1006-hero-input:focus:not(:placeholder-shown)) .spz-1006-hero-input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #fff inset;
 }
+.spz-1006-hero-form:has(.spz-1006-hero-input:focus:not(:-moz-placeholder)) .spz-1006-hero-cta:hover {
+  background-color: #9756ff;
+}
 .spz-1006-hero-form:has(.spz-1006-hero-input:focus) .spz-1006-hero-cta:hover, .spz-1006-hero-form:has(.spz-1006-hero-input:focus:not(:placeholder-shown)) .spz-1006-hero-cta:hover {
   background-color: #9756ff;
+}
+.spz-1006-hero-form:has(.spz-1006-hero-input:not(:-moz-placeholder)) {
+  background: #F2F9F7;
+  border-color: #D6DBDA;
 }
 .spz-1006-hero-form:has(.spz-1006-hero-input:not(:placeholder-shown)) {
   background: #F2F9F7;
@@ -231,6 +242,11 @@
   color: var(--spz-1006-ink);
 }
 
+.spz-1006-hero-input::-moz-placeholder {
+  color: var(--spz-1006-muted) !important;
+  opacity: 1;
+}
+
 .spz-1006-hero-input::placeholder {
   color: var(--spz-1006-muted) !important;
   opacity: 1;
@@ -241,6 +257,7 @@
 .spz-1006-hero-input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--spz-1006-ink);
   -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-transition: background-color 5000s ease-in-out 0s;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -336,6 +353,7 @@
   }
 }
 .spz_1006_v .spz-1006-modal-overlay .op-form .hs_cos_wrapper_type_form .hs-form .hs-form-checkbox label {
+  max-width: -moz-fit-content;
   max-width: fit-content;
 }
 .spz_1006_v .spz-1006-modal-overlay .op-form .hs_cos_wrapper_type_form .hs-form .hs-form-checkbox label input {
@@ -604,6 +622,7 @@
 .spz-1006-modal input.hs-input:not([type=checkbox]):-webkit-autofill {
   -webkit-text-fill-color: var(--spz-1006-ink);
   -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-transition: background-color 5000s ease-in-out 0s;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -629,13 +648,17 @@
   padding: 0;
   width: 16px !important;
   height: 16px;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   position: relative;
   margin: 0 !important;
 }
 
 .spz_1006_v .hs-form-private .hs-dependent-field:has(.hs_what_describes_your_organization_best_) .hs_simd_samd_hardware ul li label input:checked {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background: #9756ff;
   border-color: #9756ff !important;
 }

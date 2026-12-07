@@ -1,0 +1,141 @@
+.hero_section .cta-wrapper+span {
+  display: none !important;
+}
+
+.hero_section .cta-wrapper {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  margin-top: 31px;
+  margin-bottom: 18px;
+}
+
+.hero_section .cta-wrapper a.heroForm_button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 3px;
+  height: 50px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: none;
+  padding: 16px 20px;
+  margin: 0;
+}
+
+.hero_section .cta-wrapper .heroForm_email {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  color: #050605;
+  height: 56px;
+  padding: 10px 160px 14px 24px;
+  text-overflow: ellipsis;
+  border-radius: 60px;
+  border: 1px solid #D6DBDA;
+  background: #FFF;
+  outline: none;
+}
+
+.hero_section .cta-wrapper .heroForm_email:focus,
+.hero_section .cta-wrapper .heroForm_email:active {
+  border-color: #050605;
+}
+
+.hero_section .cta-wrapper .heroForm_email::-moz-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.hero_section .cta-wrapper .heroForm_email:-moz-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.hero_section .cta-wrapper .heroForm_email::-webkit-input-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.hero_section .cta-wrapper .heroForm_email:-ms-input-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.hero_section .cta-wrapper .heroForm_email:focus::-moz-placeholder,
+.hero_section .cta-wrapper .heroForm_email:active::-moz-placeholder {
+  color: #050605 !important;
+}
+
+.hero_section .cta-wrapper .heroForm_email:focus:-moz-placeholder,
+.hero_section .cta-wrapper .heroForm_email:active:-moz-placeholder {
+  color: #050605 !important;
+}
+
+.hero_section .cta-wrapper .heroForm_email:focus::-webkit-input-placeholder,
+.hero_section .cta-wrapper .heroForm_email:active::-webkit-input-placeholder {
+  color: #050605 !important;
+}
+
+.hero_section .cta-wrapper .heroForm_email:focus:-ms-input-placeholder,
+.hero_section .cta-wrapper .heroForm_email:active:-ms-input-placeholder {
+  color: #050605 !important;
+}
+
+@media (max-width: 991.98px) {
+  .hero_section .cta-wrapper {
+    margin-top: 35px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero_section .cta-wrapper {
+    max-width: 100%;
+    margin-top: 21px;
+    margin-bottom: 6px;
+  }
+
+  .hero_section .cta-wrapper .heroForm_email {
+    height: 50px;
+    padding: 12px 15px 15px 15px;
+  }
+
+  .hero_section .cta-wrapper a.heroForm_button {
+    position: relative;
+    right: auto;
+    width: 100%;
+    top: inherit;
+    transform: none;
+    margin-top: 7px;
+  }
+}
+
+
+@media (min-width: 581px) and (max-width: 767.98px) {
+
+  /* control issue fixes */
+  section.u4m-hero .has-right-content {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+
+
+/* control FF issue fixes */
+section.u4m-logo-trust-marks .image-container img {
+  display: block;
+  margin: 0 auto;
+}
+
+section.u4m-logo-trust-marks div.inner figure {
+  width: 100%;
+}

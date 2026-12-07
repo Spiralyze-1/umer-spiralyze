@@ -939,7 +939,9 @@ body .spz-features .feature-arrows {
   position: absolute;
   z-index: 0;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   width: 1151px;
   height: 598.743px;
   left: -613px;
@@ -972,7 +974,8 @@ body:has(.solution-main) #row3.product-tabbed-cont {
 @media screen and (max-width: 1200px) and (min-width: 1024px) {
   body .spz-features .feature-card .feature-media img {
     min-height: 540px;
-    object-fit: fill;
+    -o-object-fit: fill;
+       object-fit: fill;
   }
   body .spz-features .feature-title {
     font-size: 20px;
@@ -1193,7 +1196,8 @@ body .spz-product .product-cta:focus-visible {
 @media screen and (max-width: 1200px) and (min-width: 1024px) {
   body .spz-product .product-card .product-media img {
     min-height: 540px;
-    object-fit: fill;
+    -o-object-fit: fill;
+       object-fit: fill;
   }
 }
 /* Tablet (<= 1023.98px): single column, landscape cards — copy on the left half. */
@@ -1406,7 +1410,8 @@ body .spz3002-hero__muted {
 
 body .spz3002-hero__cta-wrap {
   display: inline-flex;
-  column-gap: 12px;
+  -moz-column-gap: 12px;
+       column-gap: 12px;
 }
 
 body .spz3002-hero__cta {
@@ -1630,7 +1635,6 @@ body .spz3002-testimonials__card {
   border-radius: 12px;
   border: 4px solid #434969;
   background: #ecf2f2;
-  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -1699,7 +1703,8 @@ body .spz3002-testimonials__avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   background-color: black;
 }
 
@@ -2518,6 +2523,12 @@ body #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-conten
   transition: all 0.3s ease;
 }
 
+body #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container input:-webkit-autofill, .hero-input-container input.email-input:-webkit-autofill, body #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container select:-webkit-autofill {
+  background-color: #fff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #fff inset !important;
+  -webkit-text-fill-color: #293054 !important;
+}
+
 body #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container input:autofill,
 .hero-input-container input.email-input:autofill,
 body #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container select:autofill {
@@ -3129,7 +3140,6 @@ body.sgpb-overflow-hidden-body #sgpb-popup-dialog-main-div:has(#sg-popup-content
   flex-direction: column;
   gap: 24px;
   padding: 14px 0 20px;
-  -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
 
@@ -3147,19 +3157,17 @@ body.sgpb-overflow-hidden-body #sgpb-popup-dialog-main-div:has(#sg-popup-content
 
 .spz-integrations-track {
   display: flex;
+  width: -moz-max-content;
   width: max-content;
   flex-wrap: nowrap;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
 .spz-integrations-track--ltr {
-  -webkit-animation: spz-marquee-ltr var(--spz-marquee-duration) linear infinite;
   animation: spz-marquee-ltr var(--spz-marquee-duration) linear infinite;
 }
 
 .spz-integrations-track--rtl {
-  -webkit-animation: spz-marquee-rtl var(--spz-marquee-duration) linear infinite;
   animation: spz-marquee-rtl var(--spz-marquee-duration) linear infinite;
 }
 
@@ -3182,51 +3190,27 @@ body.sgpb-overflow-hidden-body #sgpb-popup-dialog-main-div:has(#sg-popup-content
   width: auto;
   max-width: none;
   display: block;
-  object-fit: contain;
-  -webkit-transform: translateZ(0);
+  -o-object-fit: contain;
+     object-fit: contain;
   transform: translateZ(0);
 }
 
 /* ===== Keyframes ===== */
 /* Sequence is duplicated in markup; a -50% shift equals exactly one sequence -> seamless loop.
    translate3d keeps iOS from dropping SVG paints inside the overflow-hidden viewport. */
-@-webkit-keyframes spz-marquee-ltr {
-  from {
-    -webkit-transform: translate3d(-50%, 0, 0);
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
 @keyframes spz-marquee-ltr {
   from {
-    -webkit-transform: translate3d(-50%, 0, 0);
     transform: translate3d(-50%, 0, 0);
   }
   to {
-    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
-  }
-}
-@-webkit-keyframes spz-marquee-rtl {
-  from {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    -webkit-transform: translate3d(-50%, 0, 0);
-    transform: translate3d(-50%, 0, 0);
   }
 }
 @keyframes spz-marquee-rtl {
   from {
-    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
   to {
-    -webkit-transform: translate3d(-50%, 0, 0);
     transform: translate3d(-50%, 0, 0);
   }
 }

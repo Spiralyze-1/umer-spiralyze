@@ -52,7 +52,8 @@ body::-webkit-scrollbar {
 .ci_accordion__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 0;
+  -moz-column-gap: 0;
+       column-gap: 0;
 }
 
 .ci_accordion__tab {
@@ -171,7 +172,8 @@ body::-webkit-scrollbar {
 .ci_accordion__detail.is-active {
   display: grid;
   grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
-  column-gap: 20px;
+  -moz-column-gap: 20px;
+       column-gap: 20px;
   align-items: center;
 }
 
@@ -254,7 +256,9 @@ body::-webkit-scrollbar {
 .ci_accordion__art picture img {
   display: block;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   -webkit-user-drag: none;
 }
 
@@ -286,7 +290,8 @@ body::-webkit-scrollbar {
 }
 
 .ci_accordion__detail[data-index="1"] {
-  column-gap: 75px;
+  -moz-column-gap: 75px;
+       column-gap: 75px;
 }
 
 .ci_accordion__detail[data-index="1"] .ci_accordion__art picture {

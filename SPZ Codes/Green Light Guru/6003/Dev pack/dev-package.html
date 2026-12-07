@@ -1,0 +1,53 @@
+<!-- Add this code before begining of ".solo-link" element. Please refer to the given screenshot: 'https://app.screencast.com/OLdMwpuvv9AkU'. It should look like this after adding the code: 'https://app.screencast.com/vLW1GhkXkipFo'. -->
+<form class="cta-wrapper">
+  <input type="email" placeholder="Work email" class="heroForm_email" name="email" />
+  <a href="https://www.greenlight.guru/medical-device-software-demo" class="button heroForm_button">Get a demo</a>
+</form>
+
+<!-- hide or remove the hero cta having class name ".cta-wrapper+span". Please refer to the given screenshot: "https://app.screencast.com/Ig4op4D3zwnWS" -->
+ 
+
+<!-- This code requires some JavaScript, which is provided below. -->
+<script>
+  const heroSelector = document.querySelectorAll('.content-wrap')[0];
+  heroSelector.classList.add('hero_section');
+  // add enter key functionality to the email input field
+  document.querySelector('.heroForm_email').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.querySelector('.heroForm_button').click();
+    }
+  });
+
+  document.querySelector('.popup_form_input input[name="email"]').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.querySelector('.popup_form_actions input[type="submit"]').click();
+    }
+  });
+
+  document.addEventListener('click', function (btn) {
+    if (btn.target.classList.contains('heroForm_button')) {
+      const emailInput = document.querySelector('.heroForm_email');
+
+      if (emailInput) {
+        localStorage.setItem('spzAutofillEmail', emailInput.value);
+      }
+    }
+
+    if (btn.target.matches('.popup_form_actions input[type="submit"]')) {
+      btn.preventDefault();
+      btn.stopPropagation();
+      btn.stopImmediatePropagation();
+
+      const form = btn.target.closest('.popup_form_input');
+      const bottomEmailInput = form?.querySelector('input[name="email"]');
+
+      if (bottomEmailInput) {
+        localStorage.setItem('spzAutofillEmail', bottomEmailInput.value);
+      }
+
+      window.location.href = "https://www.greenlight.guru/medical-device-software-demo";
+    }
+  }, true);
+</script>

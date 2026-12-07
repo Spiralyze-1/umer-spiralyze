@@ -316,6 +316,10 @@ body.spz_8005_v1 form.logiin-sub-wrapper + div .is-sub-wrapper {
   color: transparent;
 }
 
+.spz_8005_v1 form.logiin-sub-wrapper .form-field-columns .form-field-wrap input::-moz-placeholder, .spz_8005_v1 form.logiin-sub-wrapper .form-field-columns .form-field-wrap select::-moz-placeholder, .spz_8005_v1 form.logiin-sub-wrapper .form-field-wrap select::-moz-placeholder {
+  color: transparent;
+}
+
 .spz_8005_v1 form.logiin-sub-wrapper .form-field-columns .form-field-wrap input::placeholder,
 .spz_8005_v1 form.logiin-sub-wrapper .form-field-columns .form-field-wrap select::placeholder,
 .spz_8005_v1 form.logiin-sub-wrapper .form-field-wrap select::placeholder {

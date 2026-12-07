@@ -80,7 +80,9 @@
   font-size: 18px;
   font-weight: 500;
   line-height: 23.4px;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   transition: border-color 0.15s;
   width: 176px;
   height: 76px;
@@ -266,7 +268,8 @@
 }
 .spz_3019_v .lp-hero-img-col picture img {
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .spz_3019_v .lp-hero-img-col picture img {
@@ -536,7 +539,6 @@ body {
 }
 
 .spz_3019_v.search_smallBusiness * {
-  -webkit-font-feature-settings: normal;
   font-feature-settings: normal;
 }
 

@@ -56,7 +56,9 @@
   font-size: 18px;
   font-weight: 500;
   line-height: 23.4px;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   transition: border-color 0.15s;
   width: 176px;
   height: 88px;
@@ -955,7 +957,8 @@ body {
   line-height: 20.8px;
   text-align: left;
   cursor: pointer;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M16.25 7.5L10 13.75L3.75 7.5' stroke='%23A7A19D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -1046,6 +1049,7 @@ body {
   position: relative;
 }
 .spz_1014_v .form-application-home {
+  max-width: -moz-fit-content;
   max-width: fit-content;
   display: flex;
   align-items: flex-start;
@@ -1097,7 +1101,9 @@ body {
   border-radius: 4.5px !important;
   outline: 1.125px solid #E2DBD5;
   background: #FFF;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   -webkit-appearence: none;
   border: 0;
   box-shadow: none;
@@ -1128,6 +1134,7 @@ body {
 .spz_1014_v .form-application-home input:-webkit-autofill:hover,
 .spz_1014_v .form-application-home input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px rgba(126, 126, 126, 0) inset !important;
+  -webkit-transition: background-color 5000s ease-in-out 0s !important;
   transition: background-color 5000s ease-in-out 0s !important;
   -webkit-text-fill-color: #121111 !important;
   z-index: 2;
@@ -1179,6 +1186,19 @@ body {
 .spz_1014_v .form-application-home input:not([type=checkbox])#primary_phone ~ .spz-label {
   left: 58px;
 }
+.spz_1014_v .form-application-home input:not(:-moz-placeholder) ~ .spz-label {
+  color: #121111;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18.2px;
+  top: 5px;
+  left: 24px;
+  transform: none;
+  width: calc(100% - 42px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .spz_1014_v .form-application-home select:focus ~ .spz-label,
 .spz_1014_v .form-application-home select:not(:has(option:first-child:checked)) ~ .spz-label,
 .spz_1014_v .form-application-home input:focus ~ .spz-label,
@@ -1194,6 +1214,9 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.spz_1014_v .form-application-home input:not(:-moz-placeholder)#email ~ .spz-label, .spz_1014_v .form-application-home input:not(:-moz-placeholder)#primary_phone ~ .spz-label {
+  left: 58px;
 }
 .spz_1014_v .form-application-home input#email:focus ~ .spz-label,
 .spz_1014_v .form-application-home input:not(:placeholder-shown)#email ~ .spz-label,
@@ -1566,7 +1589,8 @@ body {
 .spz_1014_v .home-hero-section .home-hero-slider .spz__slider__container.splide .splide__track .splide__list .spz__slider__item picture img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   max-width: 283.2px;
   min-width: 283.2px;
   max-height: 400px;

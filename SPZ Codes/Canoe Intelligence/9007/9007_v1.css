@@ -123,7 +123,8 @@ header.header-main {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .spz_hero .spz_hero__navbar-links {
@@ -388,7 +389,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   background: transparent;
 }
 
@@ -401,7 +403,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .spz_hero .spz_hero__logo-border {
@@ -536,8 +539,10 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: cover;
-  object-position: bottom;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: bottom;
+     object-position: bottom;
   pointer-events: none;
 }
 
@@ -778,8 +783,10 @@ body.spz_hero__mobile-menu-open {
   width: 100%;
   max-width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top;
+     object-position: top;
 }
 
 .spz_agenda .spz_agenda__media-content {
@@ -933,6 +940,7 @@ body.spz_hero__mobile-menu-open {
   margin: 0;
   text-decoration: none;
   position: relative;
+  width: -moz-fit-content;
   width: fit-content;
 }
 
@@ -1043,8 +1051,10 @@ body.spz_hero__mobile-menu-open {
   .spz_agenda .spz_agenda__media-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: top;
+       object-position: top;
   }
   .spz_agenda .spz_agenda__media-content {
     z-index: 1;
@@ -1125,7 +1135,8 @@ body.spz_hero__mobile-menu-open {
   .spz_agenda .spz_agenda__bullet {
     width: 9px;
     height: 17px;
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
   }
   .spz_agenda .spz_agenda__speaker-info {
     display: block;
@@ -1189,8 +1200,10 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: cover;
-  object-position: bottom;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: bottom;
+     object-position: bottom;
   opacity: 1;
   pointer-events: none;
   background: #555;
@@ -1291,7 +1304,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   background: #ccc;
 }
 
@@ -1398,8 +1412,10 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: cover;
-  object-position: bottom;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: bottom;
+     object-position: bottom;
   background: #ccc;
 }
 
@@ -1592,7 +1608,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   background: transparent;
 }
 
@@ -1608,7 +1625,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .spz_accommodations .spz_accommodations__card-info {
@@ -1691,7 +1709,8 @@ body.spz_hero__mobile-menu-open {
     height: 102px;
   }
   .spz_accommodations .spz_accommodations__card-glow img {
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     height: 210px;
   }
 }
@@ -1742,8 +1761,10 @@ body.spz_hero__mobile-menu-open {
   .spz_accommodations .spz_accommodations__card-glow img {
     height: 100%;
     max-width: none;
-    object-fit: cover;
-    object-position: bottom;
+    -o-object-fit: cover;
+       object-fit: cover;
+    -o-object-position: bottom;
+       object-position: bottom;
     margin: auto;
   }
   .spz_accommodations .spz_accommodations__card-logo {
@@ -1754,7 +1775,8 @@ body.spz_hero__mobile-menu-open {
     max-width: 100%;
     height: 100%;
     margin: 0 auto;
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
   }
   .spz_accommodations .spz_accommodations__card-info {
     gap: 21px;
@@ -2007,12 +2029,21 @@ body.spz_hero__mobile-menu-open {
   outline: none;
   box-shadow: none;
   -webkit-appearance: none;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   transition: border-color 0.15s ease;
   display: block !important;
 }
 
 /* Override browser autofill to match default input style */
+.spz_conversion .hbspt-form input.hs-input:-webkit-autofill, .spz_conversion .hbspt-form input.hs-input:-webkit-autofill:hover, .spz_conversion .hbspt-form input.hs-input:-webkit-autofill:focus, .spz_conversion .hbspt-form input.hs-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #293054 !important;
+  caret-color: #293054;
+  border: 1px solid #dde4e4;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-transition: background-color 9999s ease-out 0s;
+  transition: background-color 9999s ease-out 0s;
+}
 .spz_conversion .hbspt-form input.hs-input:-webkit-autofill,
 .spz_conversion .hbspt-form input.hs-input:-webkit-autofill:hover,
 .spz_conversion .hbspt-form input.hs-input:-webkit-autofill:focus,
@@ -2024,8 +2055,8 @@ body.spz_hero__mobile-menu-open {
   -webkit-text-fill-color: #293054 !important;
   caret-color: #293054;
   border: 1px solid #dde4e4;
-  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
   box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-transition: background-color 9999s ease-out 0s;
   transition: background-color 9999s ease-out 0s;
 }
 
@@ -2380,7 +2411,8 @@ body.spz_hero__mobile-menu-open {
   display: block;
   width: 100%;
   max-width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   background: transparent;
 }
 
@@ -2730,7 +2762,9 @@ body.spz__canoe-compass__modal-open {
 }
 
 .spz__canoe-compass__modal form.hs-form select {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4IiBmaWxsPSJub25lIj4KICA8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMjkwMzhfMTMyKSI+CiAgICA8cGF0aCBkPSJNNSA3TDguMjkyODkgMTAuMjkyOUM4LjY4MzQyIDEwLjY4MzQgOS4zMTY1OCAxMC42ODM0IDkuNzA3MTEgMTAuMjkyOUwxMyA3IiBzdHJva2U9IiMyOTMwNTQiIHN0cm9rZS1vcGFjaXR5PSIwLjciIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPC9nPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwMF8yOTAzOF8xMzIiPgogICAgICA8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIGZpbGw9IndoaXRlIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+");
   background-size: 16px auto;
   background-repeat: no-repeat;
@@ -4229,7 +4263,8 @@ body.spz__canoe-compass__modal-open {
 .spz__compass-footer__modal_form form.hs-form .hs_do_you_have_any_questions_about_the_following_sessions .inputs-list li label input {
   height: auto;
   transform: translateY(4px);
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   width: 15px;
   height: 15px;
@@ -4378,7 +4413,9 @@ body.spz__canoe-compass__modal-open {
 
 .spz__compass-footer__form form.hs-form select,
 .spz__compass-footer__modal_form form.hs-form select {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4IiBmaWxsPSJub25lIj4KICA8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMjkwMzhfMTMyKSI+CiAgICA8cGF0aCBkPSJNNSA3TDguMjkyODkgMTAuMjkyOUM4LjY4MzQyIDEwLjY4MzQgOS4zMTY1OCAxMC42ODM0IDkuNzA3MTEgMTAuMjkyOUwxMyA3IiBzdHJva2U9IiMyOTMwNTQiIHN0cm9rZS1vcGFjaXR5PSIwLjciIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPC9nPgogIDxkZWZzPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwMF8yOTAzOF8xMzIiPgogICAgICA8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIGZpbGw9IndoaXRlIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+");
   background-size: 16px auto;
   background-repeat: no-repeat;
@@ -4386,6 +4423,10 @@ body.spz__canoe-compass__modal-open {
   padding-right: 36px;
   padding-bottom: 10px;
   cursor: pointer;
+}
+
+.spz__compass-footer__form form.hs-form select::-moz-placeholder, .spz__compass-footer__modal_form form.hs-form select::-moz-placeholder {
+  color: transparent !important;
 }
 
 .spz__compass-footer__form form.hs-form select::placeholder,
@@ -4429,6 +4470,14 @@ body.spz__canoe-compass__modal-open {
 .spz__compass-footer__modal_form form.hs-form textarea:focus,
 .spz__compass-footer__modal_form form.hs-form select:focus {
   border-color: #293054;
+}
+
+.spz__compass-footer__form form.hs-form input:not(:-moz-placeholder) + .spz__form-field-label, .spz__compass-footer__form form.hs-form textarea:not(:-moz-placeholder) + .spz__form-field-label, .spz__compass-footer__modal_form form.hs-form input:not(:-moz-placeholder) + .spz__form-field-label {
+  top: 0;
+  left: 12px;
+  font-size: 12px;
+  background: #FFFFFF;
+  padding: 0 5px !important;
 }
 
 .spz__compass-footer__form form.hs-form input:focus + .spz__form-field-label,
@@ -4764,6 +4813,10 @@ body.spz__canoe-compass__modal-open {
   .spz__compass-footer__form form.hs-form .spz__form-field-label,
   .spz__compass-footer__modal_form form.hs-form .spz__form-field-label {
     font-size: 16px;
+  }
+  .spz__compass-footer__form form.hs-form input:not(:-moz-placeholder) + .spz__form-field-label, .spz__compass-footer__modal_form form.hs-form input:not(:-moz-placeholder) + .spz__form-field-label {
+    top: 3px;
+    font-size: 10px;
   }
   .spz__compass-footer__form form.hs-form input:focus + .spz__form-field-label,
   .spz__compass-footer__form form.hs-form textarea:focus + .spz__form-field-label,

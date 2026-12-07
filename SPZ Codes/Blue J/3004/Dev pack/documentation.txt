@@ -1,0 +1,34 @@
+#########################################################################
+####################### SPIRALYZE DEV PACKAGE ###########################
+#########################################################################
+
+
+############################## DISCLAIMER ###############################
+# This guide outlines the code and implementation steps for running     #
+# #3004 via your A/B testing platform. Although we have thoroughly      #
+# tested and validated this implementation to ensure smooth execution,  #
+# we strongly recommend that your development team review and adapt the #                                                                  
+# code as needed to align with your site's specific requirements. The   #
+# code dynamically modifies the page during loading, and in some cases, #
+# rewriting parts of it may offer better integration with your existing #
+# codebase.                                                             #
+#########################################################################
+
+
+################################ DETAILS ################################
+# Client: Blue J
+# Experiment: #3004 | Blue J | Paid Trial | Testimonials
+# Experiment Plan Link: https://app.asana.com/1/77217210692853/project/1206002187116436/task/1217505145201030?focus=true
+# Design Link: https://www.figma.com/design/6RCrvCBNSO7zNxssYqfJU6/-3004-%7C-Paid-Trial-%7C-Testimonials?node-id=1524-39&t
+# Devices: Responsive (Mobile and Desktop)
+#########################################################################
+
+
+############################ DOCUMENT CHANGES ###########################
+# Describe the document changes in dev-package.html file
+
+In this experiment:
+
+############################### NOTES ###################################
+
+1. All assets used in this variation have been added to the provided images folder.

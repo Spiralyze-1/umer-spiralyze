@@ -275,7 +275,8 @@ html {
   border: none;
   cursor: pointer;
   outline: 0;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   transition: 0.5s ease-in-out background-color;
   display: flex;
@@ -569,7 +570,8 @@ html {
   border: 1px solid var(--color-gray-2);
   cursor: pointer;
   background: white;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   outline: 0;
   height: 126px;
@@ -724,6 +726,4 @@ html {
     padding-left: 20px;
     padding-right: 20px;
   }
-}
-
-/*# sourceMappingURL=v1.css.map */
+}/*# sourceMappingURL=v1.css.map */

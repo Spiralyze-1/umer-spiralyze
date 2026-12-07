@@ -678,7 +678,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .spz_3002_v .spz-testi-author-meta {
@@ -1103,6 +1104,7 @@
 .form_wrapper .hbspt-form form textarea:-webkit-autofill:hover,
 .form_wrapper .hbspt-form form textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px rgba(126, 126, 126, 0) inset !important;
+  -webkit-transition: background-color 5000s ease-in-out 0s !important;
   transition: background-color 5000s ease-in-out 0s !important;
   -webkit-text-fill-color: #293054 !important;
   position: relative;
@@ -1469,7 +1471,8 @@ body.spz_3002_v .spz3002-hero__muted {
 
 body.spz_3002_v .spz3002-hero__cta-wrap {
   display: inline-flex;
-  column-gap: 12px;
+  -moz-column-gap: 12px;
+       column-gap: 12px;
 }
 
 body.spz_3002_v .spz3002-hero__cta {
@@ -1693,7 +1696,6 @@ body.spz_3002_v .spz3002-testimonials__card {
   border-radius: 12px;
   border: 4px solid #434969;
   background: #ecf2f2;
-  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -1762,7 +1764,8 @@ body.spz_3002_v .spz3002-testimonials__avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   background-color: black;
 }
 
@@ -2585,6 +2588,12 @@ body.spz_3002_v #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-
   padding: 1px 5px !important;
   background: #fff;
   transition: all 0.3s ease;
+}
+
+body.spz_3002_v #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container input:-webkit-autofill, .hero-input-container input.email-input:-webkit-autofill, body.spz_3002_v #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container select:-webkit-autofill {
+  background-color: #fff !important;
+  -webkit-box-shadow: 0 0 0px 1000px #fff inset !important;
+  -webkit-text-fill-color: #293054 !important;
 }
 
 body.spz_3002_v #sgpb-popup-dialog-main-div:not(:has(.form_wrapper)) .sgpb-main-html-content-wrapper form .ginput_container input:autofill,

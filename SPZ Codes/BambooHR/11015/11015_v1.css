@@ -52,7 +52,8 @@
   left: 0;
   width: 100%;
   height: calc(100% + 16px);
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: -1;
 }
 
@@ -1196,13 +1197,15 @@ body.spz_11015_v.hr-time-tracking .spz_award_section {
 .spz_11015_v.onboarding .tabs-custom-wrapper .tabs-custom-content .child[data-index="3"] .bottom img.tab_logo_3 {
   width: 192.41px !important;
   height: 34.473px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .spz_11015_v.onboarding .tabs-custom-wrapper .tabs-custom-content .child[data-index="4"] .bottom img.tab_logo_4 {
   width: 161.908px !important;
   height: 44.064px;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .spz_11015_v.hr-time-tracking #base .section.columns-container:not(.logos-container) .columns.columns-2-cols:has(#know-exactly-where-your-time-and-resources-are-going) {
@@ -2304,7 +2307,8 @@ body.spz_11015_v.hr-time-tracking .spz_award_section {
   .spz_11015_v.onboarding .spz_award_section ul li:first-child picture img {
     top: 0;
     height: 79.114px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
   }
   .spz_11015_v.onboarding .spz_award_section ul li:first-child picture {
     margin-bottom: 0;
@@ -2469,7 +2473,8 @@ body.spz_11015_v.hr-time-tracking .spz_award_section {
     width: 68.75px;
     height: 79.114px;
     top: -2px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
   }
   body.spz_11015_v.hr-time-tracking .spz_award_section {
     padding-top: 63px;
@@ -2488,7 +2493,8 @@ body.spz_11015_v.hr-time-tracking .spz_award_section {
     width: 87.5px;
     height: 68.359px;
     top: 4px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
   }
   .spz_award_section ul li p {
     font-size: 12px;
@@ -2499,13 +2505,15 @@ body.spz_11015_v.hr-time-tracking .spz_award_section {
   .spz_award_section ul li:nth-child(3) picture img {
     width: 75px;
     height: 75px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     top: 1px;
   }
   .spz_award_section ul li:nth-child(4) picture img {
     width: 88px;
     height: 68.75px;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     top: 4px;
   }
   .spz_award_section ul li:first-child,
@@ -2954,7 +2962,6 @@ html:has(.spz_11015_v.spz_11015_popup_open) > *::-webkit-scrollbar {
   overscroll-behavior: contain;
   touch-action: pan-y;
   background: rgba(0, 0, 0, 0.33);
-  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   pointer-events: auto;
 }

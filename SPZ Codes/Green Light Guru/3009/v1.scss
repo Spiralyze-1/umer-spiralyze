@@ -264,7 +264,9 @@ body.spz_3009_v {
 .spz_3009_v .spz-form-card[data-spz-step="3"] .spz-form-steps-3 {
   display: block;
 }
-
+.spz_3009_v .spz-form-card[data-spz-step="1"] .spz-software-grid + .spz-software-error{
+  text-align: center;
+}
 .spz_3009_v .spz-form-heading {
   display: flex;
   flex-direction: column;
@@ -538,11 +540,12 @@ body.spz_3009_v {
   order: 13;
 }
 
-.spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware {
+.spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market {
   order: 14;
 }
 
-.spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market {
+
+.spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware {
   order: 15;
 }
 

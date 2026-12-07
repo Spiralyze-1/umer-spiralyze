@@ -1,0 +1,432 @@
+/* ===== Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+/* ===== Splide (carousel engine) ===== */
+@import url('https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css');
+
+
+/* ===== Testimonials — Variant 1 (vertical cards) ===== */
+.bj-testimonial-section {
+    background: #1C1C1C;
+    width: 100%;
+    padding: 40px 0 73px;
+    overflow: hidden;
+    position: relative;
+    z-index: 3;
+}
+
+/* Transparent once the hero gradient is extended underneath, so the two sections share one surface. */
+.bj-testimonial-section.is-bg-extended {
+    background: transparent;
+}
+
+.bj-hero-bg-extend {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: calc(100% - 2px);
+    z-index: 0;
+    pointer-events: none;
+    background-color: #1C1C1C;
+    background-repeat: no-repeat;
+}
+
+.bj-testimonial-section * {
+    box-sizing: border-box;
+}
+
+.bj-testimonial-carousel {
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.bj-testimonial-carousel::after,
+.bj-testimonial-carousel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 160px;
+    height: calc(100% - 80px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.bj-testimonial-carousel::after {
+    right: 0;
+    background: linear-gradient(90deg, rgba(28, 28, 28, 0.00) 0%, rgba(28, 28, 28, 0.60) 40.38%, #1C1C1C 100%);
+}
+
+.bj-testimonial-carousel::before {
+    left: 0;
+    background: linear-gradient(90deg, #1C1C1C 0%, rgba(28, 28, 28, 0.60) 59.62%, rgba(28, 28, 28, 0.00) 100%);
+}
+
+.bj-testimonial-carousel.right-shadow::after {
+    opacity: 1;
+}
+
+.bj-testimonial-carousel.left-shadow::before {
+    opacity: 1;
+}
+
+/* --- Splide track / slides --- */
+.bj-testimonial-splide {
+    position: relative;
+    width: 100%;
+}
+
+.bj-testimonial-splide .splide__track {
+    cursor: default;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.bj-testimonial-splide .splide__slide {
+    width: min(400px, calc(100vw - 32px));
+}
+
+/* --- Card --- */
+.bj-testimonial-card {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    /* box-shadow: 0 12px 32px rgba(255, 255, 255, 0.02); */
+    margin-bottom: 30px;
+}
+
+.bj-testimonial-card-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.bj-testimonial-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Reinforces the baked-in gradient so text stays legible at any crop. */
+.bj-testimonial-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bj-testimonial-card-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    z-index: 2;
+    padding: 24px 24px 24px 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+.bj-testimonial-card:has(img[alt="Tim Moy"]) .bj-testimonial-card-content {
+    padding-right: 15px;
+}
+
+.bj-testimonial-card:has(img[alt="Tim Moy"]) .bj-testimonial-card-content .bj-testimonial-author {
+    padding-right: 8px;
+}
+
+.bj-testimonial-card:has(img[alt="Tim Moy"]) .bj-testimonial-card-content .bj-testimonial-quote {
+    padding-right: 25px;
+}
+
+.bj-testimonial-card:has(img[alt="Tim Robertson"]) .bj-testimonial-author .bj-testimonial-role {
+    height: 21px;
+    line-height: 14px;
+}
+
+.bj-testimonial-card:has(img[alt="Tim Robertson"]) .bj-testimonial-card-content {
+    bottom: -1px;
+    gap: 24px;
+}
+
+
+.bj-testimonial-quote {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    line-height: 33.6px;
+    font-weight: 500;
+    letter-spacing: -0.28px;
+    color: #F8F9FA;
+}
+
+.bj-testimonial-card:has(img[alt="Tim Moy"]) .bj-testimonial-card-content .bj-testimonial-quote {
+    padding-right: 25px;
+}
+
+.bj-testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.bj-testimonial-author-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.bj-testimonial-name {
+    font-family: '42dot Sans', sans-serif;
+    font-size: 18px;
+    line-height: 27px;
+    font-weight: 500;
+    color: #F8F9FA;
+}
+
+.bj-testimonial-role {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+    color: #A8A9AA;
+}
+
+.bj-testimonial-logo {
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bj-testimonial-logo--sorren {
+    height: 24px;
+}
+
+.bj-testimonial-logo--mmb {
+    height: 46px;
+}
+
+.bj-testimonial-logo--mbe {
+    height: 34px;
+}
+
+.bj-testimonial-logo--pearce {
+    height: 46px;
+}
+
+/* --- Nav (arrows + dots) --- */
+.bj-testimonial-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 55px;
+}
+
+.bj-testimonial-arrow {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.05) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2) !important;
+    background-repeat: no-repeat !important;
+}
+
+.bj-testimonial-arrow:hover {
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2) !important;
+    background-repeat: no-repeat !important;
+}
+
+.bj-testimonial-arrow.bj-testimonial-arrow--next svg {
+    left: 1px;
+}
+
+.bj-testimonial-arrow.bj-testimonial-arrow--prev svg {
+    right: 1px;
+}
+
+.bj-testimonial-arrow:hover {
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+}
+
+.bj-testimonial-arrow svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    position: relative;
+}
+
+.bj-testimonial-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0;
+}
+
+.bj-testimonial-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.bj-testimonial-dot:hover {
+    background: rgba(255, 255, 255, 0.60);
+}
+
+.bj-testimonial-dot.is-active {
+    width: 28px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* --- 1920+ edge fades (Figma additional mockups) --- */
+.bj-fade {
+    display: none;
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 160px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.bj-fade-right {
+    right: 0;
+    background: linear-gradient(to right, rgba(28, 28, 28, 0), #1C1C1C);
+}
+
+.bj-fade-left {
+    left: 0;
+    background: linear-gradient(to left, rgba(28, 28, 28, 0), #1C1C1C);
+}
+
+
+@media only screen and (min-width: 1441px) {
+    .bj-testimonial-splide .splide__track {
+        overflow: visible;
+    }
+
+    .bj-testimonial-splide {
+        overflow: hidden;
+    }
+
+    .bj-testimonial-carousel::after {
+        right: -1px;
+    }
+
+    .bj-testimonial-carousel::before {
+        left: -1px;
+    }
+}
+
+@media only screen and (min-width: 1920px) {
+    .bj-testimonial-splide .splide__track {
+        overflow: hidden;
+    }
+
+    .bj-fade-right {
+        display: block;
+    }
+
+    .bj-testimonial-section:not(.is-at-start) .bj-fade-left {
+        display: block;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    .bj-testimonial-section {
+        padding: 40px 0 101px;
+    }
+
+    .bj-testimonial-nav {
+        margin-top: 55px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .bj-testimonial-splide .splide__track {
+        cursor: grab;
+    }
+
+    .bj-testimonial-splide .splide__track:active {
+        cursor: grabbing;
+    }
+}
+
+/* --- Mobile --- */
+@media (max-width: 767.98px) {
+    .bj-testimonial-section {
+        padding: 20px 0 20px;
+        position: relative;
+    }
+
+    .bj-testimonial-card-content {
+        padding: 20px 19px 24px 19px;
+        gap: 16px;
+    }
+
+    .bj-testimonial-quote {
+        font-size: 24px;
+        line-height: 28.8px;
+        letter-spacing: -0.24px;
+    }
+
+    .bj-testimonial-nav {
+        margin-top: 10px;
+    }
+
+    .bj-testimonial-card:has(img[alt="Tim Moy"]) .bj-testimonial-card-content .bj-testimonial-quote {
+        padding-right: 1px;
+    }
+
+    .bj-testimonial-card:has(img[alt="Tim Robertson"]) .bj-testimonial-card-content {
+        bottom: -1px;
+        gap: 16px;
+    }
+
+    .bj-testimonial-logo--mmb {
+        height: 46px;
+        max-width: 115px;
+    }
+
+    .bj-testimonial-card-content:has(img[alt="MMB+CO"]) {
+        bottom: -1px;
+    }
+
+    .bj-testimonial-carousel::after,
+    .bj-testimonial-carousel::before {
+        display: none;
+    }
+
+    .bj-testimonial-card-media img {
+        object-position: top;
+    }
+}

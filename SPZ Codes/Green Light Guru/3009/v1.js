@@ -289,6 +289,8 @@
     wrap.dataset.spz3009ErrorDismissed = "1";
     const msg = wrap.querySelector(":scope > .spz-error-msg");
     if (msg) msg.remove();
+    const choiceError = wrap.querySelector(":scope > .hs-error-msgs[data-spz3009-choice-error]");
+    if (choiceError) choiceError.remove();
   };
 
   const resetErrorDismissed = (form) => {
@@ -371,6 +373,13 @@
     form.dataset.spz3009Step = String(clamped);
     const card = form.closest(CONFIG.cardSelector);
     if (card) card.setAttribute("data-spz-step", String(clamped));
+    /* Showing a step restarts the autofill animation and would otherwise
+       mark every filled input as focused. */
+    form.querySelectorAll(".hs-form-field.spz-focused").forEach((wrap) => {
+      const field = wrap.querySelector(CONFIG.inputSelector);
+      if (field && document.activeElement === field) return;
+      wrap.classList.remove("spz-focused");
+    });
     log("step", clamped);
   };
 
@@ -393,6 +402,14 @@
     form.querySelectorAll(".hs-form-field").forEach((wrap) => {
       wrap.setAttribute("data-spz-step", String(fieldStepFor(wrap)));
     });
+  };
+
+  /* HubSpot inserts the follow-up questions during the select's change event.
+     Stamp them before paint so they are not left hidden until an outside click. */
+  const revealDependentFields = (form) => {
+    assignSteps(form);
+    addFloatingLabels(form);
+    syncFieldStates(form);
   };
 
   const isFieldVisible = (element) => !!(element && element.getClientRects().length);
@@ -424,6 +441,35 @@
     return true;
   };
 
+  /* Checkbox / radio groups keep a value on each input even when none is checked. */
+  const validateChoiceGroup = (wrap) => {
+    const choices = wrap.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+    if (!choices.length) return null;
+    const required = isFieldRequired(choices[0]);
+    const anyChecked = Array.prototype.some.call(choices, (choice) => choice.checked);
+    if (required && !anyChecked) {
+      let list = wrap.querySelector(":scope > .hs-error-msgs");
+      if (!list) {
+        list = document.createElement("ul");
+        list.className = "no-list hs-error-msgs inputs-list";
+        list.setAttribute("role", "alert");
+        list.dataset.spz3009ChoiceError = "1";
+        const item = document.createElement("li");
+        const label = document.createElement("label");
+        label.className = "hs-error-msg hs-main-font-element";
+        item.appendChild(label);
+        list.appendChild(item);
+        wrap.appendChild(list);
+      }
+      const label = list.querySelector(".hs-error-msg");
+      if (label) label.textContent = CONTENT.requiredError;
+      showFieldStepError(choices[0], CONTENT.requiredError);
+      return false;
+    }
+    clearFieldStepError(choices[0]);
+    return true;
+  };
+
   /* Step 1 gate: a software card must be chosen before advancing. */
   const validateSoftwareStep = (form) => {
     const card = form.closest(CONFIG.cardSelector);
@@ -443,6 +489,11 @@
     let valid = true;
     form.querySelectorAll('.hs-form-field[data-spz-step="' + step + '"]').forEach((wrap) => {
       if (!isFieldVisible(wrap)) return;
+      const choiceResult = validateChoiceGroup(wrap);
+      if (choiceResult !== null) {
+        if (!choiceResult) valid = false;
+        return;
+      }
       const control = wrap.querySelector(CONFIG.inputSelector);
       if (!control) return;
       if (!validateControl(control)) valid = false;
@@ -662,6 +713,7 @@
   const blankSelectPlaceholders = (form) => {
     form.querySelectorAll("select.hs-input").forEach((select) => {
       if (select.closest(".hs-fieldtype-intl-phone")) return;
+      if (select === document.activeElement) return;
       const first = select.querySelector("option:first-child");
       if (first && first.value === "" && first.textContent) first.textContent = "";
     });
@@ -1072,6 +1124,7 @@
         } else {
           wrap.classList.remove("spz-filled");
         }
+        if (document.activeElement !== field) wrap.classList.remove("spz-focused");
       };
       if (boundOnce(field, "State")) {
         field.addEventListener("focus", () => {
@@ -1114,7 +1167,8 @@
         field.addEventListener("animationstart", (event) => {
           if (event.animationName !== "spz3009autofill") return;
           if (isAutofillPreview(field)) return;
-          wrap.classList.add("spz-filled", "spz-focused");
+          wrap.classList.add("spz-filled");
+          if (document.activeElement !== field) wrap.classList.remove("spz-focused");
         });
       }
       sync();
@@ -1145,15 +1199,7 @@
   const enhanceForm = (form) => {
     let observer = null;
     let applyQueued = false;
-    const selectIsOpen = () => {
-      const active = document.activeElement;
-      return !!(active && active.tagName === "SELECT" && form.contains(active));
-    };
     const apply = () => {
-      if (selectIsOpen()) {
-        queueApply();
-        return;
-      }
       if (observer) observer.disconnect();
       markFieldsets(form);
       blankSelectPlaceholders(form);
@@ -1186,6 +1232,13 @@
       if (mutations.every(optionTextMutation)) return;
       queueApply();
     });
+    if (boundOnce(form, "DependentReveal")) {
+      form.addEventListener("change", (event) => {
+        const target = event.target;
+        if (!target || target.tagName !== "SELECT") return;
+        revealDependentFields(form);
+      });
+    }
     apply();
     goToStep(form, 1);
     bindStateSaver(form);
@@ -1325,7 +1378,7 @@
 
   const squeezePage = true; // true / false / 'both'
   const expName = "3009"; //experiment name should be 1001, 1002, 1003 etc.
-  const variantName = "spz_3009_variant"; //variantName should be _variant, _true_control etc.
+  const variantName = "spz_#3009_variant"; //variantName should be _variant, _true_control etc.
   const clientDomain = ".greenlight.guru"; //domain should be .spiralyze.com
 
   /***********************************

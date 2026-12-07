@@ -1,0 +1,430 @@
+/* ===== Fonts & shared tokens ===== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');
+
+.spz_3006_v .hero_blueJ,
+.spz_3006_v .hero_blueJ *,
+.spz_3006_v .hero_blueJ *::before,
+.spz_3006_v .hero_blueJ *::after {
+    box-sizing: border-box;
+}
+
+.spz_3006_v .hero_blueJ ~ section.c-section.pb-120 {
+    display: none;
+}
+
+.spz_3006_v section#hero {
+    display: none;
+}
+
+.spz_3006_v main.section-18 {
+    padding-top: 0;
+}
+
+.spz_3006_v section.testimonial-slider-large {
+    padding-top: 62px;
+}
+
+/* ===== Hero (desktop base) ===== */
+.spz_3006_v .hero_blueJ {
+    position: relative;
+    overflow: hidden;
+    background: #1C1C1C;
+    padding: 80px 0;
+    font-family: 'Manrope', sans-serif;
+}
+
+.spz_3006_v .spz-hero-bg,
+.spz_3006_v .spz-hero-bg img {
+    pointer-events: none;
+}
+
+.spz_3006_v .spz-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.9;
+}
+
+.spz_3006_v .spz-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spz_3006_v .spz-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 59px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 66px;
+}
+
+.spz_3006_v .spz-hero-main {
+    display: flex;
+    gap: 38px;
+    align-items: flex-start;
+}
+
+.spz_3006_v .spz-hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 657px;
+    max-width: 657px;
+    padding-top: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.spz_3006_v .spz-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+.spz_3006_v .spz-hero-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.spz_3006_v .spz-hero-eyebrow {
+    margin: 0;
+    color: #93C5FD;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 19.2px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.spz_3006_v .spz-hero-title {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -0.96px;
+}
+
+.spz_3006_v .spz-hero-help {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+}
+
+.spz_3006_v .spz-hero-help-title {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.spz_3006_v .spz-hero-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* tiles */
+.spz_3006_v .spz-hero-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 7px 16px 7px 16px;
+    height: 33px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    background: rgba(0, 106, 201, 0);
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.spz_3006_v .spz-hero-tile-label {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.spz_3006_v .spz-hero-tile-check {
+    position: absolute;
+    top: -5.5px;
+    right: -1px;
+    width: 16px;
+    height: 16px;
+    line-height: 0;
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.spz_3006_v .spz-hero-tile:hover {
+    border-color: #006AC9;
+    background: rgba(0, 106, 201, 0.30);
+}
+
+.spz_3006_v .spz-hero-tile.is-selected {
+    border-color: #006AC9;
+    border-style: solid;
+    background: rgba(0, 106, 201, 0.3);
+}
+
+.spz_3006_v .spz-hero-tile.is-selected:hover {
+    background: rgba(0, 106, 201, 0.42);
+}
+
+.spz_3006_v .spz-hero-tile.is-selected .spz-hero-tile-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.spz_3006_v .spz-hero-tile:focus-visible {
+    outline: 2px solid #93C5FD;
+    outline-offset: 2px;
+}
+
+/* form slot — kept above the decorative UI so the iframe can be clicked */
+.spz_3006_v .spz-hero-form-slot,
+.spz_3006_v .spz-hero-form-slot #purchase-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 442px;
+    pointer-events: auto;
+}
+
+.spz_3006_v .spz-hero-form-slot iframe {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    min-height: 0 !important;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+}
+
+/* Used height follows the hero embed only. The site loader also writes an
+   inline height from the popup embed, which is what leaves the blank gap. */
+.spz_3006_v .spz-hero-form-slot iframe[data-spz-height] {
+    height: var(--spz-hero-iframe-height) !important;
+}
+
+/* right-side UI image (bleeds off the right edge on desktop).
+   pointer-events stay off so the artwork cannot cover the form. */
+.spz_3006_v .spz-hero-visual,
+.spz_3006_v .spz-hero-visual * {
+    pointer-events: none;
+}
+
+.spz_3006_v .spz-hero-visual {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: flex-start;
+}
+
+.spz_3006_v .spz-hero-ui {
+    display: block;
+}
+
+.spz_3006_v .spz-hero-ui img {
+    display: block;
+    width: 916px;
+    max-width: none;
+    height: auto;
+    transform: translateY(4px);
+}
+
+/* ===== Social proof (trusted logos) ===== */
+.spz_3006_v .spz-hero-trusted {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.spz_3006_v .spz-hero-trusted-text {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 22.1px;
+}
+
+.spz_3006_v .spz-hero-logos {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.spz_3006_v .spz-hero-logos img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media only screen and (max-width: 1150px) and (min-width: 1024px) {
+    .spz_3006_v .spz-hero-main {
+        gap: 10px;
+    }
+
+    .spz_3006_v .spz-hero-content {
+        flex: 0 0 577px;
+        max-width: 577px;
+    }
+}
+
+/* ===== Hero — tablet (<=1023.98px): centered single column ===== */
+@media (max-width: 1023.98px) {
+    .spz_3006_v .hero_blueJ {
+        padding: 144px 0 80px;
+    }
+
+    .spz_3006_v .spz-hero-inner {
+        padding: 0 40px;
+        gap: 39px;
+    }
+
+    .spz_3006_v .spz-hero-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 38px;
+    }
+
+    .spz_3006_v .spz-hero-tile {
+        padding: 7px 16px 7px 16px;
+    }
+
+    .spz_3006_v .spz-hero-content {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 688px;
+        padding-top: 0;
+        align-items: center;
+        text-align: center;
+        gap: 32px;
+    }
+
+    .spz_3006_v .spz-hero-text {
+        gap: 10px;
+        align-items: center;
+    }
+
+    .spz_3006_v .spz-hero-heading {
+        align-items: center;
+    }
+
+    .spz_3006_v .spz-hero-eyebrow,
+    .spz_3006_v .spz-hero-title {
+        text-align: center;
+    }
+
+    .spz_3006_v .spz-hero-help {
+        align-items: center;
+        text-align: center;
+        max-width: 500px;
+    }
+
+    .spz_3006_v .spz-hero-tiles {
+        justify-content: center;
+    }
+
+    .spz_3006_v .spz-hero-form-slot {
+        margin: 0 auto;
+    }
+
+    .spz_3006_v .spz-hero-visual {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .spz_3006_v .spz-hero-ui img {
+        width: 688px;
+        max-width: 100%;
+        transform: translateY(1px);
+    }
+
+    .spz_3006_v .spz-hero-trusted {
+        align-items: center;
+        text-align: center;
+    }
+
+    .spz_3006_v .spz-hero-logos img {
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+/* ===== Hero — mobile (<=767.98px) ===== */
+@media (max-width: 767.98px) {
+    .spz_3006_v .hero_blueJ {
+        padding: 107px 0 40px;
+    }
+
+    .spz_3006_v .spz-hero-inner {
+        padding: 0 20px;
+        gap: 38px;
+    }
+
+    .spz_3006_v .spz-hero-content {
+        max-width: 80%;
+        gap: 34px;
+    }
+
+    .spz_3006_v .spz-hero-title {
+        font-size: 30px;
+        line-height: 38px;
+        letter-spacing: 0;
+    }
+
+    .spz_3006_v .spz-hero-form-slot {
+        max-width: 320px;
+    }
+
+    .spz_3006_v .spz-hero-ui img {
+        width: 100%;
+        max-width: 100%;
+        object-position: 4px 0px;
+        transform: translateY(0);
+        min-width: 328px;
+    }
+
+    .spz_3006_v .spz-hero-trusted-text {
+        text-align: center;
+    }
+
+    .spz_3006_v .spz-hero-logos img {
+        max-width: 70%;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .spz_3006_v .hero_blueJ {
+        padding: 47px 0 40px;
+    }
+
+    .spz_3006_v .spz-hero-content {
+        max-width: 320px;
+        gap: 34px;
+    }
+
+    .spz_3006_v .spz-hero-logos img {
+        max-width: 100%;
+    }
+}

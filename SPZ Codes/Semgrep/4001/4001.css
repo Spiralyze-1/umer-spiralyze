@@ -172,7 +172,8 @@ body.spz_4001_v .mint-component.static-logos {
   text-align: center;
   font-family: inherit;
   -webkit-appearance: none;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
 }
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .spz-4001-section .spz-4001-card {
@@ -298,7 +299,6 @@ body.spz_4001_v .mint-component.static-logos {
   background: #587970;
   color: #FCFCFC;
   border: 1px solid #FFFFFF;
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .spz-4001-section .spz-4001-cta--try:hover {

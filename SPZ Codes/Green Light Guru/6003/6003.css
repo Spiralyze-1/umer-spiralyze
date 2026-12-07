@@ -1,0 +1,140 @@
+.spz_6003_v .hero_section .cta-wrapper+span {
+  display: none !important;
+}
+
+.spz_6003_v .hero_section .cta-wrapper {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  margin-top: 31px;
+  margin-bottom: 18px;
+}
+
+.spz_6003_v .hero_section .cta-wrapper a.spz_button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 3px;
+  height: 50px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: none;
+  padding: 16px 20px;
+  margin: 0;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  color: #050605;
+  height: 56px;
+  padding: 10px 160px 14px 24px;
+  text-overflow: ellipsis;
+  border-radius: 60px;
+  border: 1px solid #D6DBDA;
+  background: #FFF;
+  outline: none;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:focus,
+.spz_6003_v .hero_section .cta-wrapper .spz-email:active {
+  border-color: #050605;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email::-moz-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:-moz-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email::-webkit-input-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:-ms-input-placeholder {
+  color: #89908E !important;
+  font-weight: 500;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:focus::-moz-placeholder,
+.spz_6003_v .hero_section .cta-wrapper .spz-email:active::-moz-placeholder {
+  color: #050605 !important;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:focus:-moz-placeholder,
+.spz_6003_v .hero_section .cta-wrapper .spz-email:active:-moz-placeholder {
+  color: #050605 !important;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:focus::-webkit-input-placeholder,
+.spz_6003_v .hero_section .cta-wrapper .spz-email:active::-webkit-input-placeholder {
+  color: #050605 !important;
+}
+
+.spz_6003_v .hero_section .cta-wrapper .spz-email:focus:-ms-input-placeholder,
+.spz_6003_v .hero_section .cta-wrapper .spz-email:active:-ms-input-placeholder {
+  color: #050605 !important;
+}
+
+@media (max-width: 991.98px) {
+  .spz_6003_v .hero_section .cta-wrapper {
+      margin-top: 35px;
+      margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .spz_6003_v .hero_section .cta-wrapper {
+      max-width: 100%;
+      margin-top: 21px;
+      margin-bottom: 6px;
+  }
+
+  .spz_6003_v .hero_section .cta-wrapper .spz-email {
+      height: 50px;
+      padding: 12px 15px 15px 15px;
+  }
+
+  .spz_6003_v .hero_section .cta-wrapper a.spz_button {
+      position: relative;
+      right: auto;
+      width: 100%;
+      top: inherit;
+      transform: none;
+      margin-top: 7px;
+  }
+}
+
+
+@media (min-width: 581px) and (max-width: 767.98px) {
+  /* control issue fixes */
+  .spz_6003_v section.u4m-hero .has-right-content {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+  }
+}
+
+
+
+/* control FF issue fixes */
+.spz_6003_v section.u4m-logo-trust-marks .image-container img {
+  display: block;
+  margin: 0 auto;
+}
+
+.spz_6003_v section.u4m-logo-trust-marks div.inner figure {
+  width: 100%;
+}

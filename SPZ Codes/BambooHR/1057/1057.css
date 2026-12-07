@@ -39,7 +39,8 @@ body.spz_1057_v .spz-ai-bg {
 body.spz_1057_v .spz-ai-bg img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
 }
 
@@ -112,11 +113,12 @@ body.spz_1057_v .spz-ai-head {
   padding: 23px;
   text-align: left;
   cursor: pointer;
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   border: 1px solid transparent;
   border-radius: 20px;
   background: rgba(3, 85, 28, 0.6);
-  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   font-family: inherit;
   transition: background 0.25s ease, border-color 0.25s ease;
@@ -135,7 +137,6 @@ body.spz_1057_v .spz-ai-item.is-open .spz-ai-head {
   border-color: #73C41D;
   padding: 24px;
   box-shadow: inset 0 0 52px rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 @media (min-width: 1024px) and (max-width: 1159px) {

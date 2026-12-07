@@ -165,7 +165,6 @@ body.spz_3009_v {
   border: 6px solid rgba(41, 178, 96, 0.5);
   border-radius: 22px;
   box-shadow: 0 12px 64px rgba(48, 55, 53, 0.16);
-  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(180deg, #29B260 0%, rgba(41, 178, 96, 0.5) 0%, rgba(41, 178, 96, 0.15) 100%) border-box;
 }
@@ -208,6 +207,10 @@ body.spz_3009_v {
 .spz_3009_v .spz-form-card[data-spz-step="2"] .spz-form-steps-2,
 .spz_3009_v .spz-form-card[data-spz-step="3"] .spz-form-steps-3 {
   display: block;
+}
+
+.spz_3009_v .spz-form-card[data-spz-step="1"] .spz-software-grid + .spz-software-error {
+  text-align: center;
 }
 
 .spz_3009_v .spz-form-heading {
@@ -485,11 +488,11 @@ body.spz_3009_v {
   order: 13;
 }
 
-.spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware {
+.spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market {
   order: 14;
 }
 
-.spz_3009_v .spz-form-target .hs-form-private .hs_number_of_products_to_market {
+.spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware {
   order: 15;
 }
 
@@ -594,6 +597,7 @@ body.spz_3009_v {
 }
 
 .spz_3009_v .spz-form-target .hs-form-private .hs-dependent-field:has(.hs_what_describes_your_organization_best_) .hs_simd_samd_hardware ul li {
+  width: -moz-fit-content;
   width: fit-content;
   margin-bottom: 4px;
 }
@@ -783,6 +787,13 @@ body.spz_3009_v {
   max-width: calc(100% - 48px);
   text-overflow: ellipsis;
   overflow: hidden;
+}
+
+.spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(input:-webkit-autofill) > .spz-float-label, .spz_3009_v .spz-form-target .hs-form-private .hs-form-field:has(textarea:-webkit-autofill) > .spz-float-label {
+  top: -9px;
+  font-size: 12px;
+  line-height: 19.2px;
+  background: #fff;
 }
 
 .spz_3009_v .spz-form-target .hs-form-private .hs-form-field.spz-filled > .spz-float-label,
@@ -1113,7 +1124,8 @@ body.spz_3009_v {
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware ul.inputs-list li label input,
 .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-checkbox ul.inputs-list li label input {
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   position: relative;
   flex-shrink: 0;
@@ -1128,7 +1140,8 @@ body.spz_3009_v {
 }
 
 .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-radio ul.inputs-list li label input {
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
   -webkit-appearance: none;
   position: relative;
   flex-shrink: 0;
@@ -1144,7 +1157,9 @@ body.spz_3009_v {
 
 .spz_3009_v .spz-form-target .hs-form-private .hs_simd_samd_hardware ul.inputs-list li label input:checked,
 .spz_3009_v .spz-form-target .hs-form-private .hs-fieldtype-checkbox ul.inputs-list li label input:checked {
-  appearance: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
   background: #9756ff;
   border-color: #9756ff !important;
 }
@@ -1194,12 +1209,20 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
     opacity: 1;
   }
 }
+.spz_3009_v .spz-form-target .hs-form-private input.hs-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: var(--spz-text) !important;
+  -webkit-transition: background-color 99999s ease-in-out 0s;
+  transition: background-color 99999s ease-in-out 0s;
+  animation: spz3009autofill 0.01s;
+}
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-webkit-autofill,
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-webkit-autofill:hover,
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:-webkit-autofill:focus,
 .spz_3009_v .spz-form-target .hs-form-private input.hs-input:autofill {
   -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
   -webkit-text-fill-color: var(--spz-text) !important;
+  -webkit-transition: background-color 99999s ease-in-out 0s;
   transition: background-color 99999s ease-in-out 0s;
   animation: spz3009autofill 0.01s;
 }
@@ -1255,9 +1278,9 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 .spz_3009_v .spz-social-track {
   display: flex;
   align-items: center;
+  width: -moz-max-content;
   width: max-content;
   opacity: 0.7;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   will-change: transform;
 }
@@ -1269,14 +1292,14 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 }
 
 .spz_3009_v .spz-social-track.spz-marquee-ready {
-  -webkit-animation: spz-3009-marquee 45s linear infinite;
   animation: spz-3009-marquee 45s linear infinite;
 }
 
 .spz_3009_v .spz-social-track img {
   height: 56px;
   width: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
   flex-shrink: 0;
   margin-right: 45px;
 }
@@ -1302,24 +1325,11 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
   right: 0;
   background: linear-gradient(to left, #fff 20%, rgba(255, 255, 255, 0));
 }
-
-@-webkit-keyframes spz-3009-marquee {
-  from {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    -webkit-transform: translate3d(var(--spz-marquee-x, 0px), 0, 0);
-    transform: translate3d(var(--spz-marquee-x, 0px), 0, 0);
-  }
-}
 @keyframes spz-3009-marquee {
   from {
-    -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
   to {
-    -webkit-transform: translate3d(var(--spz-marquee-x, 0px), 0, 0);
     transform: translate3d(var(--spz-marquee-x, 0px), 0, 0);
   }
 }
@@ -1419,7 +1429,6 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 @media (prefers-reduced-motion: reduce) {
   .spz_3009_v .spz-social-track,
   .spz_3009_v .spz-social-track.spz-marquee-ready {
-    -webkit-animation: none;
     animation: none;
   }
 }
@@ -1497,13 +1506,15 @@ body.spz_3009_v.os-windows .spz-form-target .hs-form-private .hs-fieldtype-check
 }
 @media only screen and (max-width: 1220px) and (min-width: 1025px) {
   .spz_3009_v .spz-form-section img {
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
   }
 }
 /* ===== Tablet (<= 1024px) ===== */
 @media (max-width: 1024px) {
   .spz_3009_v .spz-form-section img {
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
   }
   .spz_3009_v .spz-form-hero-inner {
     padding: 40px 40px 105px;
